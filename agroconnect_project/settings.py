@@ -274,6 +274,12 @@ CORS_ALLOW_CREDENTIALS = True
 
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = ['https://agroconnect.up.railway.app', 'https://agroconnectnaryn.org']
+    # extra origins from the environment, e.g. CSRF_TRUSTED_ORIGINS=https://example.com,https://www.example.com
+    CSRF_TRUSTED_ORIGINS += [o.strip() for o in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()]
+    # Render sets RENDER_EXTERNAL_HOSTNAME automatically (xxx.onrender.com)
+    if os.getenv('RENDER_EXTERNAL_HOSTNAME'):
+        CSRF_TRUSTED_ORIGINS.append('https://' + os.getenv('RENDER_EXTERNAL_HOSTNAME'))
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     # SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

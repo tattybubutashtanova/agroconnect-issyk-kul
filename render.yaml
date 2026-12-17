@@ -1,0 +1,43 @@
+# Render Blueprint: web service + free PostgreSQL.
+# Render dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: agroconnect-issyk-kul
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && gunicorn agroconnect_project.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /en/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENGINE
+        value: django.db.backends.postgresql
+      - key: PGNAME
+        fromDatabase: {name: agroconnect-db, property: database}
+      - key: PGUSER
+        fromDatabase: {name: agroconnect-db, property: user}
+      - key: PGPASSWORD
+        fromDatabase: {name: agroconnect-db, property: password}
+      - key: PGHOST
+        fromDatabase: {name: agroconnect-db, property: host}
+      - key: PGPORT
+        fromDatabase: {name: agroconnect-db, property: port}
+      - key: SITE_URL
+        value: https://agroconnect-issyk-kul.onrender.com
+      - key: IO_INTELLIGENCE_API_KEY
+        sync: false
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+
+databases:
+  - name: agroconnect-db
+    plan: free
+    databaseName: agroconnect
+    user: agroconnect
