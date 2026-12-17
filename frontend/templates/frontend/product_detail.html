@@ -169,7 +169,7 @@
         <div class="col-lg-6 mb-4">
             <div class="product-image-container">
                 {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.get_translated_name }}" class="img-fluid">
+                <img src="{{ product.image.url }}" alt="{{ product.get_translated_name }}" class="img-fluid w-100" style="max-height:460px;object-fit:cover;">
                 {% else %}
                 <img src="https://images.unsplash.com/photo-1590779033100-9f60a05a013d?ixlib=rb-4.0.3" alt="{{ product.get_translated_name }}" class="img-fluid">
                 {% endif %}
@@ -207,7 +207,7 @@
             <div class="d-flex align-items-center gap-3 mb-4">
                 <a href="#farmer-info" class="text-muted text-decoration-none">
                     <i class="bi bi-person-circle me-1"></i>
-                    {% trans "Sold by" %} {{ product.farmer.farm_name|default:product.farmer.username }}
+                    {% trans "Sold by" %} {{ product.farmer.farm_name|default:product.farmer.get_full_name|default:product.farmer.username }}
                 </a>
                 <span class="text-muted">•</span>
                 <span class="text-muted">
@@ -292,7 +292,7 @@
                     {% if product.farmer.profile_image %}
                     <img src="{{ product.farmer.profile_image.url }}" alt="{{ product.farmer.username }}" class="farmer-avatar-kyrgyz">
                     {% else %}
-                    <img src="https://images.unsplash.com/photo-1606755351614-7b17a3a1f38d?ixlib=rb-4.0.3" alt="Kyrgyz Farmer" class="farmer-avatar-kyrgyz">
+                    <div class="farmer-avatar-kyrgyz d-inline-flex align-items-center justify-content-center fw-bold text-white" style="background:#1f6f43;font-size:2rem;" aria-hidden="true">{{ product.farmer.first_name|default:product.farmer.username|slice:":1"|upper }}{{ product.farmer.last_name|slice:":1"|upper }}</div>
                     {% endif %}
                 </div>
                 

@@ -107,8 +107,14 @@
         color: white;
     }
     
+    .avatar-initials {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--bg-success, #1f6f43); color: #fff; font-size: 3rem; font-weight: 800;
+    }
+    .dashboard-hero .farmer-welcome, .dashboard-hero .kyrgyz-quote {
+        color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.65); position: relative; z-index: 2;
+    }
     .farmer-welcome {
-        font-family: 'Roboto', sans-serif;
         font-size: 2.2rem;
         font-weight: 700;
         margin-bottom: 15px;
@@ -164,8 +170,7 @@
                 {% if user.profile_image %}
                 <img src="{{ user.profile_image.url }}" alt="{{ user.username }}" class="kyrgyz-farmer-image">
                 {% else %}
-                <!-- Use a default Kyrgyz farmer photo -->
-                <img src="/media/farmers/default-kyrgyz-farmer.jpg" alt="Kyrgyz Farmer" class="kyrgyz-farmer-image">
+                <div class="kyrgyz-farmer-image avatar-initials" aria-hidden="true">{{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</div>
                 {% endif %}
             </div>
             <div class="col-md-9">

@@ -31,7 +31,7 @@
             
             <div class="cart-item-details">
               <h5 class="cart-item-title">{{ item.product_name }}</h5>
-              <p class="cart-item-farmer">{% trans "By" %}: {{ item.product.farmer.farm_name|default:item.product.farmer.username }}</p>
+              <p class="cart-item-farmer">{% trans "By" %}: {{ item.product.farmer.farm_name|default:item.product.farmer.get_full_name|default:item.product.farmer.username }}</p>
               <p class="cart-item-price">{{ item.product_price|floatformat:2 }} сом / {{ item.product.unit }}</p>
             </div>
             
