@@ -111,6 +111,9 @@ def chat_api(request):
 
     ChatMessage.objects.create(session=session, role='assistant', content=answer)
     payload = {'response': answer, 'session_id': session_id, 'mock': mock}
+    if settings.DEBUG and not mock:
+        from . import services as _ai
+        payload['model'] = _ai._working_model
     if mock and (settings.DEBUG or request.user.is_staff):
         payload['mock_reason'] = reason[:300]  # helps diagnose the AI connection; hidden from normal visitors
     return JsonResponse(payload)

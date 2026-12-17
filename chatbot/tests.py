@@ -30,14 +30,14 @@ class ChatApiTests(TestCase):
         self.assertEqual(data['response'], 'Обрезайте яблони в марте.')
         self.assertFalse(data['mock'])
         body = post.call_args.kwargs['json']
-        self.assertEqual(body['model'], 'meta-llama/Llama-3.3-70B-Instruct')
+        self.assertEqual(body['model'], 'nvidia/nemotron-3.5-super-vl')
         self.assertIn('русском', body['messages'][0]['content'])
         self.assertTrue(post.call_args.args[0].startswith('https://api.intelligence.io.solutions/api/v1/'))
 
     def test_retired_model_falls_back_to_listed_model(self):
         posts = [_resp(404, {'detail': 'model not found'}),
                  _resp(200, {'choices': [{'message': {'content': 'ok'}}]})]
-        models = _resp(200, {'data': [{'id': 'BAAI/bge-embed'}, {'id': 'meta-llama/Llama-3.3-70B-Instruct-v2'}]})
+        models = _resp(200, {'data': [{'id': 'BAAI/bge-embed'}, {'id': 'meta-llama/Llama-3.3-70B-Instruct-v2'}]})  # noqa
         models.raise_for_status = lambda: None
         with mock.patch('chatbot.services.requests.post', side_effect=posts) as post, \
                 mock.patch('chatbot.services.requests.get', return_value=models):
@@ -65,3 +65,19 @@ class ChatApiTests(TestCase):
                              content_type='application/json')
         roles = [m['role'] for m in post.call_args.kwargs['json']['messages']]
         self.assertEqual(roles, ['system', 'user', 'assistant', 'user'])
+
+
+@override_settings(IO_INTELLIGENCE_API_KEY='test-key')
+class TierTests(TestCase):
+    def test_paid_model_falls_back_to_free_model(self):
+        services._working_model = None
+        posts = [_resp(402, {'detail': 'requires a higher tier'}),
+                 _resp(200, {'choices': [{'message': {'content': 'free answer'}}]})]
+        models = _resp(200, {'data': [{'id': 'big/Model-405B-Instruct'}, {'id': 'mistralai/Mistral-Small-24B-Instruct'}]})
+        models.raise_for_status = lambda: None
+        with mock.patch('chatbot.services.requests.post', side_effect=posts) as post, \
+                mock.patch('chatbot.services.requests.get', return_value=models):
+            r = self.client.post('/en/chat/api/send/', json.dumps({'message': 'hi', 'language': 'en'}),
+                                 content_type='application/json').json()
+        self.assertEqual(r['response'], 'free answer')
+        self.assertEqual(post.call_args.kwargs['json']['model'], 'mistralai/Mistral-Small-24B-Instruct')
