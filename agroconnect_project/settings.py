@@ -138,8 +138,8 @@ else:
 
 # IO Intelligence API Configuration (AI farming assistant). Never commit the key: set it in .env / Railway variables.
 IO_INTELLIGENCE_API_KEY = os.getenv("IO_INTELLIGENCE_API_KEY", "")
-IO_INTELLIGENCE_ENDPOINT = "https://api.io.net/v1/chat/completions"
-IO_INTELLIGENCE_MODEL = "llama-3-70b-chat"
+IO_INTELLIGENCE_BASE_URL = os.getenv("IO_INTELLIGENCE_BASE_URL", "https://api.intelligence.io.solutions/api/v1")
+IO_INTELLIGENCE_MODEL = os.getenv("IO_INTELLIGENCE_MODEL", "meta-llama/Llama-3.3-70B-Instruct")
 
 # Email configuration
 if DEBUG:
