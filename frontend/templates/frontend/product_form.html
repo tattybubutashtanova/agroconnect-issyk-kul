@@ -1,0 +1,244 @@
+<!-- Update the product_form.html template -->
+{% extends 'frontend/base.html' %}
+{% load i18n %}
+
+{% block title %}{% if product %}{% trans "Edit" %}{% else %}{% trans "Add New" %}{% endif %} {% trans "Product" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% if product %}{% trans "Edit" %}{% else %}{% trans "Add New" %}{% endif %} {% trans "Product" %}</h1>
+
+{% if error %}
+<div class="alert alert-danger mb-4">
+    {{ error }}
+</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">{% trans "Product Information" %}</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Product name tabs -->
+                    <ul class="nav nav-tabs mb-3" id="nameTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="name-default-tab" data-bs-toggle="tab" data-bs-target="#name-default" type="button" role="tab" aria-controls="name-default" aria-selected="true">{% trans "Default" %}</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="name-en-tab" data-bs-toggle="tab" data-bs-target="#name-en" type="button" role="tab" aria-controls="name-en" aria-selected="false">English</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="name-ru-tab" data-bs-toggle="tab" data-bs-target="#name-ru" type="button" role="tab" aria-controls="name-ru" aria-selected="false">Русский</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="name-ky-tab" data-bs-toggle="tab" data-bs-target="#name-ky" type="button" role="tab" aria-controls="name-ky" aria-selected="false">Кыргызча</button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content mb-3" id="nameTabsContent">
+                        <div class="tab-pane fade show active" id="name-default" role="tabpanel" aria-labelledby="name-default-tab">
+                            <div class="mb-3">
+                                <label for="name" class="form-label required-field">{% trans "Product Name" %} ({% trans "Default" %})</label>
+                                <input type="text" name="name" id="name" class="form-control" value="{{ product.name }}" required>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="name-en" role="tabpanel" aria-labelledby="name-en-tab">
+                            <div class="mb-3">
+                                <label for="name_en" class="form-label">{% trans "Product Name" %} (English)</label>
+                                <input type="text" name="name_en" id="name_en" class="form-control" value="{{ product.name_en }}">
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="name-ru" role="tabpanel" aria-labelledby="name-ru-tab">
+                            <div class="mb-3">
+                                <label for="name_ru" class="form-label">{% trans "Product Name" %} (Русский)</label>
+                                <input type="text" name="name_ru" id="name_ru" class="form-control" value="{{ product.name_ru }}">
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="name-ky" role="tabpanel" aria-labelledby="name-ky-tab">
+                            <div class="mb-3">
+                                <label for="name_ky" class="form-label">{% trans "Product Name" %} (Кыргызча)</label>
+                                <input type="text" name="name_ky" id="name_ky" class="form-control" value="{{ product.name_ky }}">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="category" class="form-label required-field">{% trans "Category" %}</label>
+                        <select name="category" id="category" class="form-select" required>
+                            <option value="">{% trans "Select a category" %}</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}" {% if product.category_id == category.id %}selected{% endif %}>
+                                {{ category.get_translated_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <!-- Description tabs -->
+                    <ul class="nav nav-tabs mb-3" id="descriptionTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="description-default-tab" data-bs-toggle="tab" data-bs-target="#description-default" type="button" role="tab" aria-controls="description-default" aria-selected="true">{% trans "Default" %}</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="description-en-tab" data-bs-toggle="tab" data-bs-target="#description-en" type="button" role="tab" aria-controls="description-en" aria-selected="false">English</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="description-ru-tab" data-bs-toggle="tab" data-bs-target="#description-ru" type="button" role="tab" aria-controls="description-ru" aria-selected="false">Русский</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="description-ky-tab" data-bs-toggle="tab" data-bs-target="#description-ky" type="button" role="tab" aria-controls="description-ky" aria-selected="false">Кыргызча</button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content mb-3" id="descriptionTabsContent">
+                        <div class="tab-pane fade show active" id="description-default" role="tabpanel" aria-labelledby="description-default-tab">
+                            <div class="mb-3">
+                                <label for="description" class="form-label">{% trans "Description" %} ({% trans "Default" %})</label>
+                                <textarea name="description" id="description" rows="4" class="form-control">{{ product.description }}</textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="description-en" role="tabpanel" aria-labelledby="description-en-tab">
+                            <div class="mb-3">
+                                <label for="description_en" class="form-label">{% trans "Description" %} (English)</label>
+                                <textarea name="description_en" id="description_en" rows="4" class="form-control">{{ product.description_en }}</textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="description-ru" role="tabpanel" aria-labelledby="description-ru-tab">
+                            <div class="mb-3">
+                                <label for="description_ru" class="form-label">{% trans "Description" %} (Русский)</label>
+                                <textarea name="description_ru" id="description_ru" rows="4" class="form-control">{{ product.description_ru }}</textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="description-ky" role="tabpanel" aria-labelledby="description-ky-tab">
+                            <div class="mb-3">
+                                <label for="description_ky" class="form-label">{% trans "Description" %} (Кыргызча)</label>
+                                <textarea name="description_ky" id="description_ky" rows="4" class="form-control">{{ product.description_ky }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="price" class="form-label required-field">{% trans "Price" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text">сом</span>
+                                <input type="number" name="price" id="price" class="form-control" step="0.01" min="0" value="{{ product.price }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="quantity_available" class="form-label required-field">{% trans "Quantity" %}</label>
+                            <input type="number" name="quantity_available" id="quantity_available" class="form-control" min="0" value="{{ product.quantity_available }}" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="unit" class="form-label required-field">{% trans "Unit" %}</label>
+                            <select name="unit" id="unit" class="form-select" required>
+                                <option value="kg" {% if product.unit == 'kg' %}selected{% endif %}>{% trans "Kilogram (kg)" %}</option>
+                                <option value="g" {% if product.unit == 'g' %}selected{% endif %}>{% trans "Gram (g)" %}</option>
+                                <option value="piece" {% if product.unit == 'piece' %}selected{% endif %}>{% trans "Piece" %}</option>
+                                <option value="bundle" {% if product.unit == 'bundle' %}selected{% endif %}>{% trans "Bundle" %}</option>
+                                <option value="box" {% if product.unit == 'box' %}selected{% endif %}>{% trans "Box" %}</option>
+                                <option value="dozen" {% if product.unit == 'dozen' %}selected{% endif %}>{% trans "Dozen" %}</option>
+                                <option value="bag" {% if product.unit == 'bag' %}selected{% endif %}>{% trans "Bag" %}</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="is_available" id="is_available" class="form-check-input" {% if not product or product.is_available %}checked{% endif %}>
+                        <label for="is_available" class="form-check-label">{% trans "Product is available for sale" %}</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-geo-alt me-1"></i>{% trans "Location & harvest" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="region" class="form-label required-field">{% trans "Region" %}</label>
+                            <select name="region" id="region" class="form-select">
+                                {% for value, label in regions %}
+                                <option value="{{ value }}" {% if product %}{% if product.region == value %}selected{% endif %}{% elif default_region == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="village" class="form-label">{% trans "Village / District" %}</label>
+                            <input type="text" name="village" id="village" class="form-control" value="{% if product %}{{ product.village }}{% else %}{{ default_village }}{% endif %}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="harvest_date" class="form-label">{% trans "Harvest date" %}</label>
+                            <input type="date" name="harvest_date" id="harvest_date" class="form-control" value="{{ product.harvest_date|date:'Y-m-d' }}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-truck me-1"></i>{% trans "Selling in large quantities" %}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small">{% trans "Have several hundred kilograms or tonnes? Set a minimum order and a lower price for big buyers (shops, cafés, wholesalers)." %}</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="min_order_quantity" class="form-label">{% trans "Minimum order" %}</label>
+                            <input type="number" name="min_order_quantity" id="min_order_quantity" class="form-control" min="1" value="{{ product.min_order_quantity|default:1 }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="wholesale_min_quantity" class="form-label">{% trans "Wholesale from (quantity)" %}</label>
+                            <input type="number" name="wholesale_min_quantity" id="wholesale_min_quantity" class="form-control" min="1" placeholder="500" value="{{ product.wholesale_min_quantity|default_if_none:'' }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="wholesale_price" class="form-label">{% trans "Wholesale price" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text">сом</span>
+                                <input type="number" name="wholesale_price" id="wholesale_price" class="form-control" step="0.01" min="0" value="{{ product.wholesale_price|default_if_none:'' }}">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-text">{% trans "Leave the wholesale fields empty if you only sell at the regular price." %}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">{% trans "Product Image" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <input type="file" name="image" id="image" class="form-control" accept="image/*">
+                        <div class="form-text">{% trans "Upload a clear image of your product. Max size: 5MB." %}</div>
+                    </div>
+                    
+                    {% if product.image %}
+                    <div class="mb-3">
+                        <p class="mb-2">{% trans "Current Image:" %}</p>
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-thumbnail" style="max-height: 200px;">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="d-flex justify-content-between mt-4">
+        <a href="{% url 'frontend:farmer_dashboard' %}" class="btn btn-outline-secondary">
+            {% trans "Cancel" %}
+        </a>
+        
+        <button type="submit" class="btn btn-success">
+            {% if product %}{% trans "Update" %}{% else %}{% trans "Create" %}{% endif %} {% trans "Product" %}
+        </button>
+    </div>
+</form>
+{% endblock %}

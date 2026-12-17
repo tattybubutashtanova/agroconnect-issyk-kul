@@ -1,0 +1,603 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "AgroConnect Chatbot" %} - AgroConnect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'frontend/css/theme.css' %}">
+<style>
+/* Larger and more user-friendly chat container */
+.chat-container-large {
+    height: 80vh;
+    min-height: 600px;
+    background-color: var(--bg-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+/* Chat Header */
+.chat-header {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chat-header h4 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.chat-status {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Messages area improvements */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+    background: var(--bg-secondary);
+}
+
+.message {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    background: #28a745;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.user-message {
+    flex-direction: row-reverse;
+}
+
+.user-message .message-avatar {
+    background: #007bff;
+}
+
+.message-content {
+    padding: 15px 20px;
+    border-radius: 20px;
+    max-width: 70%;
+    font-size: 1rem;
+    line-height: 1.5;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.user-message .message-content {
+    background-color: #28a745;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.assistant-message .message-content {
+    background-color: var(--bg-card);
+    border-bottom-left-radius: 4px;
+    color: var(--text-primary);
+}
+
+/* Enhanced input area */
+.chat-input-container {
+    padding: 20px;
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.chat-input {
+    flex: 1;
+    border-radius: 25px;
+    padding: 12px 20px;
+    border: 2px solid var(--border-color);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+}
+
+.chat-input:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+.send-button {
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.send-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Enhanced typing indicator */
+.typing-indicator {
+    padding: 15px 20px;
+    background-color: var(--bg-card);
+    border-radius: 20px;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-left: 55px;
+}
+
+.typing-indicator span {
+    height: 10px;
+    width: 10px;
+    background-color: #6c757d;
+    display: inline-block;
+    border-radius: 50%;
+    animation: typing 1.4s infinite both;
+    margin-right: 4px;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .chat-header {
+    background: linear-gradient(135deg, #1a5f3f 0%, #157347 100%);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .chat-container-large {
+        height: 70vh;
+        min-height: 500px;
+    }
+    
+    .chat-messages {
+        padding: 20px;
+    }
+    
+    .message-content {
+        max-width: 85%;
+        font-size: 0.95rem;
+    }
+    
+    .chat-input {
+        font-size: 0.95rem;
+        padding: 10px 15px;
+    }
+    
+    .send-button {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Suggestion buttons enhancement */
+.suggestion-btn {
+    margin-bottom: 10px;
+    text-align: left;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.suggestion-btn:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+}
+
+/* Session items enhancement */
+.session-item {
+    transition: all 0.3s ease;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.session-item:hover {
+    background-color: var(--bg-hover);
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Animation for typing indicator */
+@keyframes typing {
+    0% {
+        opacity: 0.4;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+    100% {
+        opacity: 0.4;
+        transform: translateY(0);
+    }
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">{% trans "AgroConnect Farming Assistant" %}</h1>
+    
+    <div class="row">
+        <div class="col-md-9">
+            <div class="chat-container chat-container-large">
+                <div class="chat-header">
+                    <h4 class="mb-0">{% trans "Farming Assistant Chat" %}</h4>
+                    <span class="chat-status">● {% trans "Online" %}</span>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant-message">
+                        <div class="message-avatar">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            {% trans "Hello! I'm your AgroConnect farming assistant. How can I help you today? Ask me about crops, farming techniques, or product recommendations." %}
+                        </div>
+                    </div>
+                    
+                    <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" class="form-control chat-input" id="user-input" placeholder="{% trans 'Type your message here...' %}">
+                    <button class="btn btn-success send-button" id="send-button">
+                        <i class="bi bi-send"></i> {% trans "Send" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">{% trans "Popular Topics" %}</h5>
+                </div>
+                <div class="card-body">
+                    <p>{% trans "Not sure what to ask? Try these topics:" %}</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-success suggestion-btn" type="button">{% trans "Best crops for Issyk-Kul region" %}</button>
+                        <button class="btn btn-outline-success suggestion-btn" type="button">{% trans "How to improve soil quality" %}</button>
+                        <button class="btn btn-outline-success suggestion-btn" type="button">{% trans "Organic pest control methods" %}</button>
+                        <button class="btn btn-outline-success suggestion-btn" type="button">{% trans "Weather forecast for planting" %}</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">{% trans "Language" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-success language-btn active" data-lang="en" type="button">English</button>
+                        <button class="btn btn-outline-success language-btn" data-lang="ru" type="button">Русский</button>
+                        <button class="btn btn-outline-success language-btn" data-lang="ky" type="button">Кыргызча</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">{% trans "Previous Conversations" %}</h5>
+                </div>
+                <div class="card-body" id="sessions-list">
+                    {% if user.is_authenticated %}
+                    <p class="text-center text-muted">{% trans "Loading..." %}</p>
+                    {% else %}
+                    <p class="text-center text-muted">
+                        <i class="bi bi-info-circle"></i> {% trans "Login to save chat history" %}
+                        <br>
+                        <a href="{% url 'frontend:login' %}" class="btn btn-sm btn-outline-success mt-2">{% trans "Login" %}</a>
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const suggestionButtons = document.querySelectorAll('.suggestion-btn');
+        const languageButtons = document.querySelectorAll('.language-btn');
+        const sessionsList = document.getElementById('sessions-list');
+        
+        let sessionId = localStorage.getItem('chatSessionId') || null;
+        let currentLanguage = '{{ LANGUAGE_CODE }}';
+        
+        // Set active language button based on current language
+        languageButtons.forEach(button => {
+            if (button.dataset.lang === currentLanguage) {
+                button.classList.add('active');
+            } else {
+                button.classList.remove('active');
+            }
+        });
+        
+        // Handle language selection
+        languageButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update UI
+                languageButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Set current language
+                currentLanguage = this.dataset.lang;
+                
+                // Add a language change notification
+                const message = document.createElement('div');
+                message.className = 'message assistant-message';
+                message.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="bi bi-translate"></i>
+                    </div>
+                    <div class="message-content" style="background-color: var(--bg-secondary); font-style: italic;">
+                        ${currentLanguage === 'en' ? 'Switched to English' : 
+                          currentLanguage === 'ru' ? 'Переключено на русский язык' : 
+                          'Кыргыз тилине которулду'}
+                    </div>
+                `;
+                chatMessages.insertBefore(message, typingIndicator);
+                scrollToBottom();
+            });
+        });
+        
+        // Send message when button is clicked
+        sendButton.addEventListener('click', function() {
+            sendMessage();
+        });
+        
+        // Send message when Enter key is pressed
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Handle suggestion buttons
+        suggestionButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                userInput.value = this.textContent.trim();
+                sendMessage();
+            });
+        });
+        
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+            
+            // Add user message to chat
+            addMessage('user', message);
+            
+            // Clear input
+            userInput.value = '';
+            
+            // Show typing indicator
+            typingIndicator.style.display = 'block';
+            
+            // Scroll to bottom
+            scrollToBottom();
+            
+            // Get CSRF token
+            const csrftoken = getCookie('csrftoken');
+            
+            console.log("Sending message:", message);
+            console.log("Language:", currentLanguage);
+            console.log("Session ID:", sessionId);
+            
+            // Send message to API using fetch with POST method
+            fetch('/{{ LANGUAGE_CODE }}/chat/api/send/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify({
+                    message: message,
+                    session_id: sessionId,
+                    language: currentLanguage
+                })
+            })
+            .then(response => {
+                console.log("Response status:", response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log("Response data:", data);
+                
+                // Hide typing indicator
+                typingIndicator.style.display = 'none';
+                
+                if (data.error) {
+                    // Display error
+                    addMessage('assistant', 'Error: ' + data.error);
+                } else {
+                    // Add assistant response to chat
+                    addMessage('assistant', data.response);
+                    
+                    // Save session ID
+                    if (data.session_id) {
+                        sessionId = data.session_id;
+                        localStorage.setItem('chatSessionId', sessionId);
+                    }
+                }
+                
+                // Scroll to bottom
+                scrollToBottom();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                typingIndicator.style.display = 'none';
+                addMessage('assistant', 'Sorry, there was an error processing your request.');
+                scrollToBottom();
+            });
+        }
+        
+        function addMessage(role, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}-message`;
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'message-avatar';
+            avatarDiv.innerHTML = role === 'user' ? '<i class="bi bi-person"></i>' : '<i class="bi bi-robot"></i>';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+            
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(contentDiv);
+            chatMessages.insertBefore(messageDiv, typingIndicator);
+        }
+        
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        
+        // Load previous sessions
+        function loadPreviousSessions() {
+            fetch(`/{{ LANGUAGE_CODE }}/chat/api/history/`, {
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.sessions && data.sessions.length > 0) {
+                    let html = '<ul class="list-group">';
+                    data.sessions.forEach(session => {
+                        const date = new Date(session.created_at).toLocaleDateString();
+                        html += `
+                            <li class="list-group-item session-item" data-session-id="${session.id}">
+                                <small class="text-muted">${date}</small>
+                                <div>Session #${session.id.substring(0, 8)}...</div>
+                            </li>
+                        `;
+                    });
+                    html += '</ul>';
+                    sessionsList.innerHTML = html;
+                    
+                    // Add click handlers to session items
+                    document.querySelectorAll('.session-item').forEach(item => {
+                        item.addEventListener('click', function() {
+                            sessionId = this.dataset.sessionId;
+                            localStorage.setItem('chatSessionId', sessionId);
+                            loadSessionMessages(sessionId);
+                        });
+                    });
+                } else {
+                    sessionsList.innerHTML = '<p class="text-center text-muted">No previous conversations</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Error loading sessions:', error);
+                sessionsList.innerHTML = '<p class="text-center text-muted">Error loading conversations</p>';
+            });
+        }
+        
+        // Load messages for a specific session
+        function loadSessionMessages(sessionId) {
+            fetch(`/{{ LANGUAGE_CODE }}/chat/api/history/${sessionId}/`, {
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                chatMessages.innerHTML = ''; // Clear existing messages
+                
+                if (data.history && data.history.length > 0) {
+                    data.history.forEach(msg => {
+                        addMessage(msg.role, msg.content);
+                    });
+                }
+                
+                // Add typing indicator back
+                chatMessages.appendChild(typingIndicator);
+                
+                scrollToBottom();
+            })
+            .catch(error => {
+                console.error('Error loading messages:', error);
+                addMessage('assistant', 'Error loading conversation history.');
+            });
+        }
+        
+        // Try to load previous sessions if user is logged in
+        if ('{{ user.is_authenticated }}' === 'True') {
+            loadPreviousSessions();
+        } else {
+            sessionsList.innerHTML = `
+                <p class="text-center text-muted">
+                    <i class="bi bi-info-circle"></i> Login to save chat history
+                    <br>
+                    <a href="{% url 'frontend:login' %}" class="btn btn-sm btn-outline-success mt-2">Login</a>
+                </p>
+            `;
+        }
+    });
+</script>
+{% endblock %}

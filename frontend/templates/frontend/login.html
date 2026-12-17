@@ -1,0 +1,65 @@
+<!-- frontend/templates/frontend/login.html -->
+{% extends 'frontend/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Login" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">{% trans "Login to AgroConnect" %}</h2>
+                
+                {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                    {% if error == 'Email not verified' and unverified_email %}
+                    <div class="mt-2">
+                        <form action="{% url 'frontend:resend_verification' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="email" value="{{ unverified_email }}">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                {% trans "Resend Verification Email" %}
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label required-field">{% trans "Phone number, username or email" %}</label>
+                        <input type="text" name="username" id="username" class="form-control" placeholder="0555 123 456" value="{{ identifier|default:'' }}" autocomplete="username" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label required-field">{% trans "Password" %}</label>
+                        <input type="password" name="password" id="password" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">{% trans "Login" %}</button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <p class="mb-0">
+                        {% trans "Don't have an account?" %} <a href="{% url 'frontend:register' %}" class="text-success">{% trans "Sign up" %}</a>
+                    </p>
+                    <p class="mb-0 mt-2">
+                        <a href="{% url 'frontend:resend_verification' %}" class="text-success">{% trans "Resend verification email" %}</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- <div class="mt-4 text-center">
+            <p class="mb-0">{% trans "Test Accounts:" %}</p>
+            <p class="small text-muted">{% trans "Farmer:" %} farmer1 / farmerpass123</p>
+            <p class="small text-muted">{% trans "Buyer:" %} buyer1 / buyerpass123</p>
+        </div> -->
+    </div>
+</div>
+{% endblock %}

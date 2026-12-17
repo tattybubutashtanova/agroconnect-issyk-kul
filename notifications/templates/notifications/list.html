@@ -1,0 +1,30 @@
+{% extends 'frontend/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Notifications" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">{% trans "Notifications" %}</h1>
+    {% if unread_notifications_count %}
+    <form method="post" action="{% url 'notifications:mark_all_read' %}">
+        {% csrf_token %}
+        <button class="btn btn-outline-success btn-sm">{% trans "Mark all as read" %}</button>
+    </form>
+    {% endif %}
+</div>
+
+<div class="list-group">
+    {% for note in notifications %}
+    <a href="{% url 'notifications:open' note.pk %}" class="list-group-item list-group-item-action {% if not note.is_read %}fw-semibold{% endif %}">
+        <div class="d-flex justify-content-between">
+            <span>{% if not note.is_read %}<i class="bi bi-circle-fill text-success small me-2"></i>{% endif %}{{ note.message }}</span>
+            <small class="text-muted ms-3 text-nowrap">{{ note.created_at|timesince }}</small>
+        </div>
+        {% if note.delivered_via == 'WHATSAPP' %}<small class="text-success"><i class="bi bi-whatsapp"></i> {% trans "Sent to WhatsApp" %}</small>{% endif %}
+    </a>
+    {% empty %}
+    <div class="text-center text-muted py-5">{% trans "No notifications yet." %}</div>
+    {% endfor %}
+</div>
+{% endblock %}

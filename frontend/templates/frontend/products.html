@@ -1,0 +1,169 @@
+<!-- frontend/templates/frontend/products.html -->
+{% extends 'frontend/base.html' %}
+{% load frontend_extras %}
+{% load i18n %}
+
+{% block title %}{% trans "Products" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">{% trans "Categories" %}</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{% url 'frontend:products' %}" class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}">
+                    {% trans "All Products" %}
+                </a>
+                {% for category in categories %}
+                <a href="{% url 'frontend:products' %}?category={{ category.id }}{% if selected_region %}&region={{ selected_region }}{% endif %}" class="list-group-item list-group-item-action {% if selected_category == category.id %}active{% endif %}">
+                    {% if category.name == 'Vegetables' %}
+                        {% trans "Vegetables" %}
+                    {% elif category.name == 'Fruits' %}
+                        {% trans "Fruits" %}
+                    {% elif category.name == 'Dairy' %}
+                        {% trans "Dairy" %}
+                    {% elif category.name == 'Grains' %}
+                        {% trans "Grains" %}
+                    {% else %}
+                        {{ category.get_translated_name }}
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card mb-4">
+            <div class="card-body">
+                <form action="{% url 'frontend:products' %}" method="get">
+                    {% if selected_category %}
+                    <input type="hidden" name="category" value="{{ selected_category }}">
+                    {% endif %}
+                    <div class="d-flex mb-3">
+                        <input type="text" name="search" class="form-control me-2" placeholder="{% trans 'Search products...' %}" value="{{ search_query }}">
+                        <button type="submit" class="btn btn-success">{% trans "Search" %}</button>
+                    </div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-sm-6 col-lg-3">
+                            <label class="form-label small mb-1" for="f-region">{% trans "Region" %}</label>
+                            <select name="region" id="f-region" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="">{% trans "All regions" %}</option>
+                                {% for value, label in regions %}
+                                <option value="{{ value }}" {% if selected_region == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <label class="form-label small mb-1" for="f-minqty">{% trans "Need at least" %}</label>
+                            <input type="number" min="1" name="min_qty" id="f-minqty" class="form-control form-control-sm" placeholder="{% trans 'e.g. 500' %}" value="{{ min_qty }}">
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <label class="form-label small mb-1" for="f-sort">{% trans "Sort by" %}</label>
+                            <select name="sort" id="f-sort" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="newest" {% if sort == 'newest' %}selected{% endif %}>{% trans "Newest" %}</option>
+                                <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>{% trans "Price: low to high" %}</option>
+                                <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>{% trans "Price: high to low" %}</option>
+                                <option value="quantity" {% if sort == 'quantity' %}selected{% endif %}>{% trans "Largest quantity" %}</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" name="wholesale" value="1" id="f-wholesale" onchange="this.form.submit()" {% if wholesale_only %}checked{% endif %}>
+                                <label class="form-check-label small" for="f-wholesale">{% trans "Wholesale prices only" %}</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <h2 class="mb-4">
+            {% if selected_category %}
+                {{ selected_category_name }} {% trans "Products" %}
+            {% elif search_query %}
+                {% trans "Search Results for" %} "{{ search_query }}"
+            {% else %}
+                {% trans "All Products" %}
+            {% endif %}
+        </h2>
+        
+        <div class="row">
+            {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.get_translated_name }}">
+                    {% else %}
+                    <div class="card-img-top product-image product-image-placeholder"><i class="bi bi-basket2"></i></div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">
+                            {% if product.name == "Apple" or product.name == "apple" %}
+                                {% trans "Apple" %}
+                            {% elif product.name == "Potato" %}
+                                {% trans "Potato" %}
+                            {% elif product.name == "Tomato" %}
+                                {% trans "Tomato" %}
+                            {% elif product.name == "Cabbage" %}
+                                {% trans "Cabbage" %}
+                            {% else %}
+                                {{ product.get_translated_name }}
+                            {% endif %}
+                        </h5>
+                        <p class="card-text small mb-1">
+                            <i class="bi bi-geo-alt text-success"></i> {{ product.location_display }}
+                            {% if product.has_wholesale %}<span class="badge bg-warning text-dark ms-1">{% trans "Wholesale" %}</span>{% endif %}
+                        </p>
+                        <p class="card-text text-muted small">
+                            {% if product.category.name == "Vegetables" %}
+                                {% trans "Vegetables" %}
+                            {% elif product.category.name == "Fruits" %}
+                                {% trans "Fruits" %}
+                            {% elif product.category.name == "Dairy" %}
+                                {% trans "Dairy" %}
+                            {% elif product.category.name == "Grains" %}
+                                {% trans "Grains" %}
+                            {% else %}
+                                {{ product.category.get_translated_name }}
+                            {% endif %}
+                        </p>
+                        <p class="card-text">
+                            {% if product.description == "Fresh, organic tomatoes" %}
+                                {% trans "Fresh, organic tomatoes" %}
+                            {% elif product.description == "High-quality potatoes" %}
+                                {% trans "High-quality potatoes" %}
+                            {% elif product.description == "Large, fresh cabbages" %}
+                                {% trans "Large, fresh cabbages" %}
+                            {% else %}
+                                {{ product.get_translated_description|truncatechars:80 }}
+                            {% endif %}
+                        </p>
+                        <div class="mt-auto">
+                            <div class="d-flex align-items-baseline gap-1 mb-1">
+                                <span class="product-price">{{ product.price|floatformat:0 }} сом</span>
+                                <span class="text-muted small">/ {{ product.unit }}</span>
+                            </div>
+                            <div class="small text-muted mb-1">{{ product.quantity_available }} {{ product.unit }} {% trans "available" %}</div>
+                            {% if product.has_wholesale %}<div class="small text-success fw-semibold mb-2"><i class="bi bi-truck"></i> {{ product.wholesale_price|floatformat:0 }} сом {% trans "from" %} {{ product.wholesale_min_quantity }} {{ product.unit }}</div>{% endif %}
+                            <div class="d-flex gap-2 mt-2">
+                                <a href="{% url 'frontend:product_detail' product.id %}" class="btn btn-sm btn-outline-success flex-fill">{% trans "Details" %}</a>
+                                {% if user.is_authenticated and user.is_buyer %}
+                                <button onclick="addToCart({{ product.id }}, {{ product.min_order_quantity }})" class="btn btn-sm btn-success flex-fill"><i class="bi bi-cart-plus"></i> {% trans "Add to Cart" %}</button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>{% trans "No products found matching your criteria." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+<!-- frontend/templates/frontend/order_confirmation.html -->
+{% extends 'frontend/base.html' %}
+{% load frontend_extras %}
+{% load i18n %}
+
+{% block title %}{% trans "Order Confirmation" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card border-success mb-4">
+            <div class="card-header bg-success text-white text-center">
+                <h2 class="mb-0">{% trans "Order Confirmed!" %}</h2>
+            </div>
+            <div class="card-body text-center py-4">
+                <div class="mb-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+                </div>
+                <h4 class="mb-3">{% trans "Thank you for your order" %}</h4>
+                <p class="mb-1">{% trans "Order" %} #{{ order.id }}</p>
+                <p class="text-muted">{% trans "Placed on" %} {{ order.created_at|date:"F j, Y, g:i a" }}</p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-light">
+                <h4 class="mb-0">{% trans "Order Details" %}</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <h5>{% trans "Delivery Information" %}</h5>
+                        <p class="mb-1">{% trans "Delivery Address:" %}</p>
+                        <p class="text-muted">{{ order.delivery_address }}</p>
+                        <p class="mb-1">{% trans "Contact Phone:" %}</p>
+                        <p class="text-muted">{{ order.contact_phone }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>{% trans "Order Summary" %}</h5>
+                        <p class="mb-1">{% trans "Status:" %} <span class="badge bg-success">{{ order.status }}</span></p>
+                        <p class="mb-1">{% trans "Payment:" %} <span class="badge bg-success">{% if order.is_paid %}{% trans "Paid" %}{% else %}{% trans "Pending" %}{% endif %}</span></p>
+                        <p class="mb-1">{% trans "Total Amount:" %} <strong>{{ order.total_amount|floatformat:2 }} сом</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-light">
+                <h4 class="mb-0">{% trans "Ordered Items" %}</h4>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for item in order.items.all %}
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h5 class="mb-1">{{ item.product_name }}</h5>
+                            <p class="text-muted mb-0">
+                                {% trans "Price:" %} {{ item.product_price|floatformat:2 }} сом {% trans "per unit" %}
+                            </p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <p class="mb-0">{% trans "Qty:" %} {{ item.quantity }}</p>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <p class="mb-0"><strong>{{ item.product_price|floatformat:2|mul:item.quantity }} сом</strong></p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'frontend:home' %}" class="btn btn-success">
+                {% trans "Continue Shopping" %}
+            </a>
+            <a href="{% url 'frontend:orders' %}" class="btn btn-outline-secondary">
+                {% trans "View All Orders" %}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

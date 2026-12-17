@@ -1,0 +1,120 @@
+<!-- frontend/templates/frontend/register.html -->
+{% extends 'frontend/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign Up" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-2">{% trans "Sign Up for AgroConnect" %}</h2>
+                <p class="text-center text-muted mb-4">{% trans "All you need is your name and phone number. Email is optional." %}</p>
+
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">{% trans "I am a:" %}</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="user_type" id="type_farmer" value="FARMER" onchange="toggleFarmerFields()" {% if user_type == 'FARMER' %}checked{% endif %}>
+                            <label class="btn btn-outline-success py-3" for="type_farmer"><i class="bi bi-flower1 me-1"></i> {% trans "Farmer – I sell" %}</label>
+                            <input type="radio" class="btn-check" name="user_type" id="type_buyer" value="BUYER" onchange="toggleFarmerFields()" {% if user_type != 'FARMER' %}checked{% endif %}>
+                            <label class="btn btn-outline-success py-3" for="type_buyer"><i class="bi bi-basket me-1"></i> {% trans "Buyer – I buy" %}</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label required-field">{% trans "First Name" %}</label>
+                            <input type="text" name="first_name" id="first_name" class="form-control" value="{{ form.first_name|default:'' }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label">{% trans "Last Name" %}</label>
+                            <input type="text" name="last_name" id="last_name" class="form-control" value="{{ form.last_name|default:'' }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="phone_number" class="form-label required-field">{% trans "Phone Number (WhatsApp)" %}</label>
+                            <input type="tel" name="phone_number" id="phone_number" class="form-control" placeholder="0555 123 456" value="{{ form.phone_number|default:'' }}" required>
+                            <div class="form-text">{% trans "You will log in with this number. Order updates come to WhatsApp." %}</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label required-field">{% trans "Password" %}</label>
+                            <input type="password" name="password" id="password" class="form-control" required>
+                            <div class="form-text">{% trans "At least 8 characters." %}</div>
+                        </div>
+                    </div>
+
+                    <div id="farmer_fields" style="display: {% if user_type == 'FARMER' %}block{% else %}none{% endif %};">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="farm_location" class="form-label required-field">{% trans "Village / District" %}</label>
+                                <input type="text" name="farm_location" id="farm_location" class="form-control" placeholder="{% trans 'e.g. Chyrpykty, Issyk-Kul' %}" value="{{ form.farm_location|default:'' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="farm_name" class="form-label">{% trans "Farm Name" %}</label>
+                                <input type="text" name="farm_name" id="farm_name" class="form-control" value="{{ form.farm_name|default:'' }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "How should buyers and the platform contact you?" %}</label>
+                        <select name="preferred_contact" class="form-select">
+                            <option value="WHATSAPP" {% if form.preferred_contact != 'PHONE' and form.preferred_contact != 'EMAIL' %}selected{% endif %}>WhatsApp</option>
+                            <option value="PHONE" {% if form.preferred_contact == 'PHONE' %}selected{% endif %}>{% trans "Phone call" %}</option>
+                            <option value="EMAIL" {% if form.preferred_contact == 'EMAIL' %}selected{% endif %}>{% trans "Email" %}</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="whatsapp_notifications" id="whatsapp_notifications" {% if not form or form.whatsapp_notifications %}checked{% endif %}>
+                        <label class="form-check-label" for="whatsapp_notifications">{% trans "Send me order updates on WhatsApp" %}</label>
+                    </div>
+
+                    <a class="small text-success" data-bs-toggle="collapse" href="#optionalFields" role="button">{% trans "Optional: email, username, address" %} <i class="bi bi-chevron-down"></i></a>
+                    <div class="collapse {% if form.email or form.username or form.address %}show{% endif %} mt-3" id="optionalFields">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">{% trans "Email" %}</label>
+                                <input type="email" name="email" id="email" class="form-control" value="{{ form.email|default:'' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="username" class="form-label">{% trans "Username" %}</label>
+                                <input type="text" name="username" id="username" class="form-control" value="{{ form.username|default:'' }}">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">{% trans "Address" %}</label>
+                            <textarea name="address" id="address" rows="2" class="form-control">{{ form.address|default:'' }}</textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100 mt-3">{% trans "Sign Up" %}</button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p class="mb-0">
+                        {% trans "Already have an account?" %} <a href="{% url 'frontend:login' %}" class="text-success">{% trans "Login" %}</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleFarmerFields() {
+        const isFarmer = document.getElementById('type_farmer').checked;
+        document.getElementById('farmer_fields').style.display = isFarmer ? 'block' : 'none';
+        document.getElementById('farm_location').required = isFarmer;
+    }
+</script>
+{% endblock %}

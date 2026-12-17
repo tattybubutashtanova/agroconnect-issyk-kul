@@ -1,0 +1,477 @@
+<!-- frontend/templates/frontend/base.html -->
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgroConnect Issyk-Kul{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend/css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend/css/redesign.css' %}?v=4">
+    
+    <!-- Preload theme -->
+    <script>
+        // Apply theme immediately to prevent flash
+        (function() {
+            const savedTheme = localStorage.getItem('agroconnect-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            // Add preload class to prevent transitions on load
+            document.documentElement.className = 'preload';
+        })();
+    </script>
+    
+    {% block extra_css %}{% endblock %}
+
+    <!-- Toast container for notifications -->
+    <div class="toast-container"></div>
+
+    <style>
+        /* Navbar: keep icon + label on one line and avoid wrapping (long Kyrgyz/Russian labels) */
+        @media (min-width: 992px) {
+            .navbar .navbar-nav .nav-link { display: flex; align-items: center; gap: .35rem; white-space: nowrap; padding-left: .6rem; padding-right: .6rem; }
+            .navbar .navbar-brand { display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; margin-right: 1.25rem; }
+            .navbar .cart-badge { margin-left: .15rem; }
+        }
+        /* On medium laptop widths show only icons on the right side */
+        @media (min-width: 992px) and (max-width: 1399.98px) {
+            .navbar .nav-label-compact { display: none !important; }
+            .navbar .navbar-nav .nav-link { padding-left: .45rem; padding-right: .45rem; font-size: .95rem; }
+        }
+    </style>
+</head>
+<body class="preload">
+    <nav class="navbar navbar-expand-lg site-navbar sticky-header">
+        <div class="container-fluid px-lg-4">
+            <a class="navbar-brand" href="{% url 'frontend:home' %}">
+                <span class="brand-icon"><i class="bi bi-flower1"></i></span>
+                <span class="brand-text">AgroConnect</span>
+                <small class="brand-region">Issyk-Kul</small>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'frontend:home' %}">
+                            <i class="bi bi-house-door"></i> {% trans "Home" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'products' %}active{% endif %}" href="{% url 'frontend:products' %}">
+                            <i class="bi bi-basket"></i> {% trans "Products" %}
+                        </a>
+                    </li>
+                    {% if user.is_authenticated and user.is_farmer %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'farmer_dashboard' %}active{% endif %}" href="{% url 'frontend:farmer_dashboard' %}">
+                            <i class="bi bi-speedometer2"></i> {% trans "Farmer Dashboard" %}
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'chat' %}active{% endif %}" href="{% url 'chatbot:chat' %}">
+                            <i class="bi bi-chat-dots"></i> {% trans "Chat Assistant" %}
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <!-- Theme Toggle Button will be inserted here by JavaScript -->
+                    
+                    <!-- Language Selector -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-globe"></i>
+                            {% if LANGUAGE_CODE == 'en' %}
+                                <span class="d-none d-sm-inline nav-label-compact">English</span>
+                            {% elif LANGUAGE_CODE == 'ru' %}
+                                <span class="d-none d-sm-inline nav-label-compact">Русский</span>
+                            {% elif LANGUAGE_CODE == 'ky' %}
+                                <span class="d-none d-sm-inline nav-label-compact">Кыргызча</span>
+                            {% endif %}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                            <li>
+                                <a href="/en{{ request.get_full_path|slice:'3:' }}" class="dropdown-item {% if LANGUAGE_CODE == 'en' %}active{% endif %}">
+                                    English
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/ru{{ request.get_full_path|slice:'3:' }}" class="dropdown-item {% if LANGUAGE_CODE == 'ru' %}active{% endif %}">
+                                    Русский
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/ky{{ request.get_full_path|slice:'3:' }}" class="dropdown-item {% if LANGUAGE_CODE == 'ky' %}active{% endif %}">
+                                    Кыргызча
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Cart and User Menu -->
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link position-relative {% if request.resolver_match.url_name == 'cart' %}active{% endif %}" href="{% url 'frontend:cart' %}">
+                            <i class="bi bi-cart"></i>
+                            <span class="d-none d-sm-inline nav-label-compact">{% trans "Cart" %}</span>
+                            <span class="badge bg-light text-dark cart-badge" id="cart-badge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative {% if request.resolver_match.app_name == 'notifications' %}active{% endif %}" href="{% url 'notifications:list' %}" title="{% trans 'Notifications' %}">
+                            <i class="bi bi-bell"></i>
+                            {% if unread_notifications_count %}<span class="badge bg-warning text-dark">{{ unread_notifications_count }}</span>{% endif %}
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i>
+                            <span class="d-none d-sm-inline nav-label-compact">{{ user.first_name|default:user.username }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{% url 'frontend:profile' %}">
+                                <i class="bi bi-person"></i> {% trans "Profile" %}
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'frontend:orders' %}">
+                                <i class="bi bi-bag"></i> {% trans "My Orders" %}
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'frontend:logout' %}">
+                                <i class="bi bi-box-arrow-right"></i> {% trans "Logout" %}
+                            </a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'frontend:login' %}">
+                            <i class="bi bi-box-arrow-in-right"></i> {% trans "Login" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'register' %}active{% endif %}" href="{% url 'frontend:register' %}">
+                            <i class="bi bi-person-plus"></i> {% trans "Register" %}
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alert Messages -->
+    <div class="container mt-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show slide-in-right">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="footer-brand">
+                        <i class="bi bi-flower1"></i> 
+                        <span>AgroConnect</span>
+                        <small>Issyk-Kul</small>
+                    </div>
+                    <p class="mt-3">{% trans "Connecting farmers directly with consumers in the Issyk-Kul region." %}</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-heading">{% trans "Quick Links" %}</h5>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'frontend:home' %}">{% trans "Home" %}</a></li>
+                        <li><a href="{% url 'frontend:products' %}">{% trans "Products" %}</a></li>
+                        <li><a href="#">{% trans "About Us" %}</a></li>
+                        <li><a href="#">{% trans "Contact" %}</a></li>
+                        <li><a href="#">{% trans "Delivery Information" %}</a></li>
+                        <li><a href="{% url 'chatbot:chat' %}">{% trans "Chat Assistant" %}</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-heading">{% trans "Contact Us" %}</h5>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt-fill"></i> {% trans "Karakol, Kyrgyzstan" %}</li>
+                        <li><i class="bi bi-envelope-fill"></i> info@agroconnect.com</li>
+                        <li><i class="bi bi-telephone-fill"></i> +996 770 123 456</li>
+                        <li><i class="bi bi-clock-fill"></i> {% trans "Mon-Fri: 9:00 - 18:00" %}</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 AgroConnect Issyk-Kul. {% trans "All rights reserved." %}</p>
+                <div class="footer-bottom-links">
+                    <a href="#">{% trans "Privacy Policy" %}</a>
+                    <a href="#">{% trans "Terms of Service" %}</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Widget -->
+    <div class="floating-chat-widget">
+        <a href="{% url 'chatbot:chat' %}" class="chat-button">
+            <i class="bi bi-chat-dots-fill"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'frontend/js/main.js' %}"></script>
+    <script src="{% static 'frontend/js/theme.js' %}"></script>
+    
+    <script>
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.forEach(function(tooltipTriggerEl) {
+                new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Update cart badge when page loads
+            updateCartBadge();
+        });
+        
+        // Toast notification system
+        function showToast(message, type = 'success') {
+            const toastContainer = document.querySelector('.toast-container') || createToastContainer();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type} show`;
+            toast.innerHTML = `
+                <div class="toast-header">
+                    <strong class="me-auto">${type === 'success' ? 'Success' : type === 'warning' ? 'Warning' : 'Error'}</strong>
+                    <button type="button" class="btn-close" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+                <div class="toast-body">
+                    ${message}
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+            return container;
+        }
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Remove preload class -->
+    <script>
+        window.addEventListener('load', function() {
+            document.documentElement.classList.remove('preload');
+            document.body.classList.remove('preload');
+        });
+    </script>
+    
+    <style>
+        .floating-chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #28a745;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+            background-color: #218838;
+            color: white;
+        }
+        
+        /* Brand styling */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .brand-icon {
+            font-size: 1.5rem;
+        }
+        
+        .brand-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .brand-region {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.75rem;
+            margin-left: -0.25rem;
+        }
+        
+        /* Footer styling */
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .social-icons {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icon {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-divider {
+            margin: 2rem 0;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: white;
+        }
+        
+        /* Sticky navbar adjustments */
+        .navbar.sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+        
+        body {
+            padding-top: 76px; /* Adjust based on your navbar height */
+        }
+        
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            body {
+                padding-top: 64px; /* Adjust for mobile navbar height */
+            }
+        }
+    </style>
+</body>
+</html>

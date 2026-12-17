@@ -1,0 +1,54 @@
+{% load static i18n %}
+{# Rotating background photos of Issyk-Kul. Include inside an element with class "bg-slideshow-host". #}
+<div class="bg-slides" aria-hidden="true"
+     data-slides='[
+       "https://commons.wikimedia.org/wiki/Special:FilePath/Issyk-Kul%2C_Kyrgyzstan_%2843713946455%29.jpg?width=1920",
+       "https://commons.wikimedia.org/wiki/Special:FilePath/20141010_Kyrgyzstan_1169_Lake_Issyk-Kul_%2815635724474%29.jpg?width=1920",
+       "https://commons.wikimedia.org/wiki/Special:FilePath/Issyk-Kul%2C_Kyrgyzstan_%2829685360547%29.jpg?width=1920",
+       "https://commons.wikimedia.org/wiki/Special:FilePath/Issykkul_plyag.jpg?width=1920"
+     ]'></div>
+<a class="bg-slides-credit" href="https://commons.wikimedia.org/wiki/Category:Issyk-Kul" target="_blank" rel="noopener">{% trans "Photos: Wikimedia Commons (CC BY / CC BY-SA)" %}</a>
+
+<style>
+    .bg-slideshow-host { position: relative; overflow: hidden; background-color: #1f4d2b; background-image: none !important; }
+    .bg-slideshow-host > .container { position: relative; z-index: 2; }
+    .hero-section .bg-slides::after { display: none; } /* home hero already has its own dark overlay */
+    .bg-slideshow-host::before, .bg-slideshow-host::after { z-index: 1; }
+    .bg-slides { position: absolute; inset: 0; z-index: 0; }
+    .bg-slides::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.25) 50%, rgba(0,0,0,.55)); }
+    .bg-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.06); transition: opacity 1.6s ease, transform 8s ease-out; }
+    .bg-slide.active { opacity: 1; transform: scale(1); }
+    .bg-slides-credit { position: absolute; right: 10px; bottom: 6px; z-index: 3; font-size: 11px; color: rgba(255,255,255,.7) !important; text-decoration: none; }
+    .bg-slides-credit:hover { color: #fff !important; }
+    @media (prefers-reduced-motion: reduce) { .bg-slide { transition: none; transform: none; } }
+</style>
+
+<script>
+(function () {
+    document.querySelectorAll('.bg-slides:not([data-ready])').forEach(function (box) {
+        box.setAttribute('data-ready', '1');
+        var urls = [];
+        try { urls = JSON.parse(box.getAttribute('data-slides')); } catch (e) { return; }
+        var slides = [], current = -1;
+        function show(i) {
+            if (current >= 0) slides[current].classList.remove('active');
+            current = i;
+            slides[current].classList.add('active');
+        }
+        urls.forEach(function (url) {
+            var img = new Image();
+            img.onload = function () {              // only photos that actually load are used
+                var el = document.createElement('div');
+                el.className = 'bg-slide';
+                el.style.backgroundImage = 'url("' + url + '")';
+                box.appendChild(el);
+                slides.push(el);
+                if (current < 0) show(0);
+            };
+            img.src = url;
+        });
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) setInterval(function () { if (slides.length > 1) show((current + 1) % slides.length); }, 6000);
+    });
+})();
+</script>

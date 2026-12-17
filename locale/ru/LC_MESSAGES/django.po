@@ -1,0 +1,1525 @@
+# Russian translations for AgroConnect
+msgid ""
+msgstr ""
+"Project-Id-Version: AgroConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-04-19 10:00+0000\n"
+"PO-Revision-Date: 2025-04-19 10:00+0000\n"
+"Last-Translator: Your Name\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Products"
+msgstr "Продукты"
+
+msgid "Farmer Dashboard"
+msgstr "Панель фермера"
+
+msgid "Login"
+msgstr "Войти"
+
+msgid "Register"
+msgstr "Регистрация"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "My Orders"
+msgstr "Мои заказы"
+
+msgid "Logout"
+msgstr "Выйти"
+
+msgid "Cart"
+msgstr "Корзина"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "All Products"
+msgstr "Все продукты"
+
+msgid "Fruits"
+msgstr "Фрукты"
+
+msgid "Vegetables"
+msgstr "Овощи"
+
+msgid "Dairy"
+msgstr "Молочные продукты"
+
+msgid "Grains"
+msgstr "Зерновые"
+
+msgid "No products found matching your criteria."
+msgstr "Не найдено продуктов, соответствующих вашим критериям."
+
+msgid "Quick Links"
+msgstr "Быстрые ссылки"
+
+msgid "Contact Us"
+msgstr "Связаться с нами"
+
+msgid "Email:"
+msgstr "Электронная почта:"
+
+msgid "Phone:"
+msgstr "Телефон:"
+
+msgid "All rights reserved."
+msgstr "Все права защищены."
+
+msgid "Connecting farmers directly with consumers."
+msgstr "Соединяем фермеров напрямую с потребителями."
+
+msgid "About Us"
+msgstr "О нас"
+
+msgid "Contact"
+msgstr "Контакты"
+
+msgid "Search products..."
+msgstr "Поиск продуктов..."
+
+msgid "Find"
+msgstr "Найти"
+
+# Add these to your Russian translation file (locale/ru/LC_MESSAGES/django.po)
+msgid "Fresh From Farm to Table"
+msgstr "Свежие продукты с фермы к столу"
+
+msgid ""
+"AgroConnect brings you the freshest produce directly from local farmers to "
+"your table."
+msgstr ""
+"AgroConnect предлагает вам самые свежие продукты напрямую от местных "
+"фермеров к вашему столу."
+
+msgid "Featured Categories"
+msgstr "Популярные категории"
+
+msgid "Vegetables"
+msgstr "Овощи"
+
+msgid "Fruits"
+msgstr "Фрукты"
+
+msgid "Dairy"
+msgstr "Молочные продукты"
+
+msgid "Grains"
+msgstr "Зерновые"
+
+msgid "Featured Products"
+msgstr "Рекомендуемые продукты"
+
+msgid "per"
+msgstr "за"
+
+msgid "Details"
+msgstr "Подробнее"
+
+msgid "Add to Cart"
+msgstr "В корзину"
+
+msgid "No products available at the moment."
+msgstr "В данный момент нет доступных продуктов."
+
+msgid "Why Join as a Farmer?"
+msgstr "Почему стоит присоединиться как фермер?"
+
+msgid "Direct Sales"
+msgstr "Прямые продажи"
+
+msgid ""
+"Sell directly to customers without middlemen and increase your profits."
+msgstr ""
+"Продавайте напрямую клиентам без посредников и увеличивайте свою прибыль."
+
+msgid "Grow Your Customer Base"
+msgstr "Расширьте свою клиентскую базу"
+
+msgid "Reach more customers through our platform."
+msgstr "Привлекайте больше клиентов с помощью нашей платформы."
+
+msgid "Register as Farmer"
+msgstr "Регистрация в качестве фермера"
+
+msgid "Farmer"
+msgstr "Фермер"
+
+msgid "Browse Products"
+msgstr "Просмотр продуктов"
+
+msgid "AgroConnect - Farm to Table Marketplace"
+msgstr "AgroConnect - Маркетплейс от фермера к столу"
+
+msgid "Join Us"
+msgstr "Присоединяйтесь к нам"
+
+# Add these to your Russian translation file (locale/ru/LC_MESSAGES/django.po)
+msgid "Apple"
+msgstr "Яблоко"
+
+msgid "Potato"
+msgstr "Картофель"
+
+msgid "Tomato"
+msgstr "Помидор"
+
+msgid "Cabbage"
+msgstr "Капуста"
+
+msgid "Fresh, organic tomatoes"
+msgstr "Свежие органические помидоры"
+
+msgid "High-quality potatoes"
+msgstr "Высококачественный картофель"
+
+msgid "Large, fresh cabbages"
+msgstr "Большие свежие кочаны капусты"
+
+msgid "kg"
+msgstr "кг"
+
+msgid "piece"
+msgstr "штука"
+
+msgid "No Image Available"
+msgstr "Изображение отсутствует"
+
+msgid "ap"
+msgstr "за"
+
+# Add these to your Russian translation file (locale/ru/LC_MESSAGES/django.po)
+msgid "Shopping Cart"
+msgstr "Корзина покупок"
+
+msgid "Your Items"
+msgstr "Ваши товары"
+
+msgid "Your cart is empty"
+msgstr "Ваша корзина пуста"
+
+msgid "Looks like you haven't added any products to your cart yet."
+msgstr "Похоже, вы еще не добавили товары в корзину."
+
+msgid "Order Summary"
+msgstr "Сводка заказа"
+
+msgid "Items"
+msgstr "Товары"
+
+msgid "Total:"
+msgstr "Итого:"
+
+msgid "Proceed to Checkout"
+msgstr "Оформить заказ"
+
+msgid "Continue Shopping"
+msgstr "Продолжить покупки"
+
+msgid "Error updating item quantity"
+msgstr "Ошибка при обновлении количества товара"
+
+msgid "Error removing item from cart"
+msgstr "Ошибка при удалении товара из корзины"
+
+msgid "Are you sure you want to remove this item from your cart?"
+msgstr "Вы уверены, что хотите удалить этот товар из корзины?"
+
+msgid "Order"
+msgstr "Заказ"
+
+msgid "Order Details"
+msgstr "Детали заказа"
+
+msgid "Date:"
+msgstr "Дата:"
+
+msgid "Status:"
+msgstr "Статус:"
+
+msgid "Payment Status:"
+msgstr "Статус оплаты:"
+
+msgid "Paid"
+msgstr "Оплачено"
+
+msgid "Pending"
+msgstr "Ожидает оплаты"
+
+msgid "Total Amount:"
+msgstr "Итоговая сумма:"
+
+msgid "Delivery Address:"
+msgstr "Адрес доставки:"
+
+msgid "Contact Phone:"
+msgstr "Контактный телефон:"
+
+msgid "Payment Required"
+msgstr "Требуется оплата"
+
+msgid "This order has not been paid yet."
+msgstr "Этот заказ еще не оплачен."
+
+msgid "Complete Payment"
+msgstr "Выполнить оплату"
+
+msgid "Confirm Payment Received"
+msgstr "Подтвердить получение оплаты"
+
+msgid ""
+"Only click this button if you have confirmed receipt of payment from the "
+"buyer."
+msgstr ""
+"Нажимайте эту кнопку только если вы подтвердили получение оплаты от "
+"покупателя."
+
+msgid "Buyer Contact Information"
+msgstr "Контактная информация покупателя"
+
+msgid "Buyer Contact:"
+msgstr "Контакт покупателя:"
+
+msgid "Name:"
+msgstr "Имя:"
+
+msgid "Phone:"
+msgstr "Телефон:"
+
+msgid "Not available"
+msgstr "Недоступно"
+
+msgid "Call"
+msgstr "Позвонить"
+
+msgid "Order Items"
+msgstr "Позиции заказа"
+
+msgid "Price:"
+msgstr "Цена:"
+
+msgid "per unit"
+msgstr "за единицу"
+
+msgid "Qty:"
+msgstr "Кол-во:"
+
+msgid "Seller Contact:"
+msgstr "Контакт продавца:"
+
+msgid "Delivery Information"
+msgstr "Информация о доставке"
+
+msgid "Address:"
+msgstr "Адрес:"
+
+msgid "Invalid phone/username or password"
+msgstr "Неверный телефон/логин или пароль"
+
+msgid "Please enter a valid phone number, for example 0555 123 456."
+msgstr "Введите правильный номер телефона, например 0555 123 456."
+
+msgid ""
+"Please enter your village or district so buyers know where the products come"
+" from."
+msgstr "Укажите село или район, чтобы покупатели знали, откуда продукция."
+
+msgid ""
+"Please enter an email address or choose WhatsApp / phone as your contact "
+"method."
+msgstr "Укажите email или выберите WhatsApp / телефон для связи."
+
+msgid ""
+"An account with this phone number already exists. Please log in instead."
+msgstr "Аккаунт с этим номером уже существует. Пожалуйста, войдите."
+
+msgid ""
+"Account created! Please check your email to verify your account, then log in"
+" with your phone number."
+msgstr ""
+"Аккаунт создан! Подтвердите email по ссылке в письме, затем войдите по "
+"номеру телефона."
+
+msgid ""
+"Account created successfully! You can log in with your phone number {phone}."
+msgstr "Аккаунт создан! Входите по номеру телефона {phone}."
+
+msgid "Another account already uses this phone number."
+msgstr "Этот номер уже используется другим аккаунтом."
+
+msgid "We sent a verification link to your new email address."
+msgstr "Мы отправили ссылку для подтверждения на новый email."
+
+msgid "Profile updated successfully!"
+msgstr "Профиль обновлён!"
+
+msgid "You don't have any products in this order."
+msgstr "В этом заказе нет ваших товаров."
+
+msgid "Only active orders can be marked as delivered."
+msgstr "Отметить доставленным можно только активный заказ."
+
+msgid "Order #{id} marked as delivered. The buyer has been notified."
+msgstr "Заказ №{id} отмечен как доставленный. Покупатель уведомлён."
+
+msgid "You cannot cancel this order."
+msgstr "Вы не можете отменить этот заказ."
+
+msgid ""
+"Only unpaid active orders can be cancelled. Please contact the other side."
+msgstr ""
+"Отменить можно только неоплаченный активный заказ. Свяжитесь с другой "
+"стороной."
+
+msgid "Order #{id} was cancelled."
+msgstr "Заказ №{id} отменён."
+
+msgid "Quantity must be at least 1."
+msgstr "Количество должно быть не меньше 1."
+
+msgid "Minimum order for this product is {n} {unit}."
+msgstr "Минимальный заказ для этого товара — {n} {unit}."
+
+msgid "Only {n} {unit} available."
+msgstr "В наличии только {n} {unit}."
+
+msgid "Naryn"
+msgstr "Нарын"
+
+msgid "Issyk-Kul"
+msgstr "Иссык-Куль"
+
+msgid "Chui"
+msgstr "Чуй"
+
+msgid "Talas"
+msgstr "Талас"
+
+msgid "Jalal-Abad"
+msgstr "Джалал-Абад"
+
+msgid "Osh"
+msgstr "Ош"
+
+msgid "Batken"
+msgstr "Баткен"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Phone call"
+msgstr "Звонок"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "In-app only"
+msgstr "Только на сайте"
+
+msgid ""
+"New order #{id} on AgroConnect: {items}. Buyer: {buyer}, phone {phone}. "
+"Delivery: {address}."
+msgstr ""
+"Новый заказ №{id} на AgroConnect: {items}. Покупатель: {buyer}, тел. "
+"{phone}. Доставка: {address}."
+
+msgid ""
+"Your order #{id} has been sent to the farmer(s). Total: {total} som. They "
+"will contact you soon."
+msgstr ""
+"Ваш заказ №{id} отправлен фермеру. Сумма: {total} сом. С вами скоро "
+"свяжутся."
+
+msgid ""
+"Payment for order #{id} is confirmed. Please prepare the products for "
+"delivery."
+msgstr "Оплата заказа №{id} подтверждена. Подготовьте продукцию к доставке."
+
+msgid "Payment for your order #{id} is confirmed. Thank you!"
+msgstr "Оплата вашего заказа №{id} подтверждена. Спасибо!"
+
+msgid ""
+"Your order #{id} is marked as delivered. Thank you for buying directly from "
+"farmers!"
+msgstr ""
+"Ваш заказ №{id} доставлен. Спасибо, что покупаете напрямую у фермеров!"
+
+msgid "Sign Up"
+msgstr "Регистрация"
+
+msgid "Sign Up for AgroConnect"
+msgstr "Регистрация в AgroConnect"
+
+msgid "All you need is your name and phone number. Email is optional."
+msgstr "Нужны только имя и номер телефона. Email — по желанию."
+
+msgid "I am a:"
+msgstr "Я:"
+
+msgid "Farmer – I sell"
+msgstr "Фермер – продаю"
+
+msgid "Buyer – I buy"
+msgstr "Покупатель – покупаю"
+
+msgid "First Name"
+msgstr "Имя"
+
+msgid "Last Name"
+msgstr "Фамилия"
+
+msgid "Phone Number (WhatsApp)"
+msgstr "Номер телефона (WhatsApp)"
+
+msgid "You will log in with this number. Order updates come to WhatsApp."
+msgstr ""
+"По этому номеру вы будете входить. Уведомления о заказах придут в WhatsApp."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "At least 8 characters."
+msgstr "Не менее 8 символов."
+
+msgid "Village / District"
+msgstr "Село / район"
+
+msgid "e.g. Chyrpykty, Issyk-Kul"
+msgstr "например, Чырпыкты, Иссык-Куль"
+
+msgid "Farm Name"
+msgstr "Название фермы"
+
+msgid "How should buyers and the platform contact you?"
+msgstr "Как с вами связываться покупателям и платформе?"
+
+msgid "Send me order updates on WhatsApp"
+msgstr "Присылать уведомления о заказах в WhatsApp"
+
+msgid "Optional: email, username, address"
+msgstr "Необязательно: email, логин, адрес"
+
+msgid "Username"
+msgstr "Логин"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+msgid "Phone number, username or email"
+msgstr "Номер телефона, логин или email"
+
+msgid "not verified"
+msgstr "не подтверждён"
+
+msgid "optional"
+msgstr "необязательно"
+
+msgid "Preferred contact method"
+msgstr "Предпочтительный способ связи"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Mark all as read"
+msgstr "Отметить все как прочитанные"
+
+msgid "Sent to WhatsApp"
+msgstr "Отправлено в WhatsApp"
+
+msgid "No notifications yet."
+msgstr "Уведомлений пока нет."
+
+msgid "Mark as delivered"
+msgstr "Отметить доставленным"
+
+msgid "Cancel this order?"
+msgstr "Отменить этот заказ?"
+
+msgid "Cancel order"
+msgstr "Отменить заказ"
+
+#, python-format
+msgid "Hello! This is about your AgroConnect order #%(id)s."
+msgstr "Здравствуйте! Пишу по поводу вашего заказа №%(id)s на AgroConnect."
+
+#, python-format
+msgid "Hello! I ordered %(name)s on AgroConnect (order #%(id)s)."
+msgstr "Здравствуйте! Я заказал(а) %(name)s на AgroConnect (заказ №%(id)s)."
+
+#, python-format
+msgid ""
+"Hello! I saw your %(name)s on AgroConnect Issyk-Kul. Is it still available?"
+msgstr ""
+"Здравствуйте! Увидел(а) ваш товар «%(name)s» на AgroConnect Issyk-Kul. Он "
+"ещё в наличии?"
+
+#, python-format
+msgid ""
+"Wholesale price: <strong>%(price)s сом</strong> per %(unit)s when you buy "
+"%(qty)s %(unit)s or more."
+msgstr ""
+"Оптовая цена: <strong>%(price)s сом</strong> за %(unit)s при покупке от "
+"%(qty)s %(unit)s."
+
+#, python-format
+msgid "Minimum order: %(qty)s %(unit)s."
+msgstr "Минимальный заказ: %(qty)s %(unit)s."
+
+msgid "Harvested"
+msgstr "Дата сбора"
+
+msgid "Location & harvest"
+msgstr "Местоположение и урожай"
+
+msgid "Region"
+msgstr "Область"
+
+msgid "Harvest date"
+msgstr "Дата сбора урожая"
+
+msgid "Selling in large quantities"
+msgstr "Продажа крупными партиями"
+
+msgid ""
+"Have several hundred kilograms or tonnes? Set a minimum order and a lower "
+"price for big buyers (shops, cafés, wholesalers)."
+msgstr ""
+"Есть сотни килограммов или тонны? Укажите минимальный заказ и сниженную цену"
+" для крупных покупателей (магазины, кафе, оптовики)."
+
+msgid "Minimum order"
+msgstr "Минимальный заказ"
+
+msgid "Wholesale from (quantity)"
+msgstr "Опт от (количество)"
+
+msgid "Wholesale price"
+msgstr "Оптовая цена"
+
+msgid ""
+"Leave the wholesale fields empty if you only sell at the regular price."
+msgstr "Оставьте поля опта пустыми, если продаёте только по обычной цене."
+
+msgid "Bag"
+msgstr "Мешок"
+
+msgid "All regions"
+msgstr "Все области"
+
+msgid "Need at least"
+msgstr "Нужно не меньше"
+
+msgid "e.g. 500"
+msgstr "например, 500"
+
+msgid "Sort by"
+msgstr "Сортировка"
+
+msgid "Newest"
+msgstr "Сначала новые"
+
+msgid "Price: low to high"
+msgstr "Цена: по возрастанию"
+
+msgid "Price: high to low"
+msgstr "Цена: по убыванию"
+
+msgid "Largest quantity"
+msgstr "Наибольший объём"
+
+msgid "Wholesale prices only"
+msgstr "Только с оптовой ценой"
+
+msgid "Wholesale"
+msgstr "Опт"
+
+msgid "available"
+msgstr "в наличии"
+
+msgid "from"
+msgstr "от"
+
+msgid "Apple & apricot orchards"
+msgstr "Яблоневые и абрикосовые сады"
+
+msgid "Free delivery in Karakol"
+msgstr "Бесплатная доставка по Караколу"
+
+msgid "300+ sunny days yearly"
+msgstr "Более 300 солнечных дней в году"
+
+msgid "About Issyk-Kul Region"
+msgstr "Об Иссык-Кульской области"
+
+msgid "About the Farmer"
+msgstr "О фермере"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Active Farmers"
+msgstr "Активных фермеров"
+
+msgid "Add New"
+msgstr "Добавить"
+
+msgid "Add New Product"
+msgstr "Добавить товар"
+
+msgid "Add Your First Product"
+msgstr "Добавьте первый товар"
+
+msgid "Afternoon (12:00 - 17:00)"
+msgstr "День (12:00 - 17:00)"
+
+msgid "AgroConnect Chatbot"
+msgstr "Чат-бот AgroConnect"
+
+msgid "AgroConnect Farming Assistant"
+msgstr "Агропомощник AgroConnect"
+
+msgid "AgroConnect Issyk-Kul"
+msgstr "AgroConnect Issyk-Kul"
+
+msgid "AgroConnect Issyk-Kul - Farm to Table Marketplace"
+msgstr "AgroConnect Issyk-Kul — продукты прямо от фермеров"
+
+msgid ""
+"AgroConnect has changed my life as a farmer. Now I can sell directly to "
+"customers in Bishkek without leaving my village in Chyrpykty."
+msgstr ""
+"AgroConnect изменил мою жизнь фермера. Теперь я продаю напрямую покупателям "
+"в Бишкеке, не выезжая из своего села Чырпыкты."
+
+msgid "All"
+msgstr "Все"
+
+msgid "Amount"
+msgstr "Сумма"
+
+msgid "Any special instructions for delivery"
+msgstr "Особые пожелания по доставке"
+
+msgid "Any time"
+msgstr "В любое время"
+
+msgid "Apple Farmer, Chyrpykty"
+msgstr "Садовод, Чырпыкты"
+
+msgid "Apples, apricots, sea buckthorn, honey and dairy"
+msgstr "Яблоки, абрикосы, облепиха, мёд и молочные продукты"
+
+msgid "Available"
+msgstr "В наличии"
+
+msgid "Back to Cart"
+msgstr "Назад в корзину"
+
+msgid "Back to Login"
+msgstr "Назад ко входу"
+
+msgid "Bank"
+msgstr "Банк"
+
+msgid "Bank Transfer"
+msgstr "Банковский перевод"
+
+msgid "Best crops for Issyk-Kul region"
+msgstr "Лучшие культуры для Иссык-Куля"
+
+msgid "Box"
+msgstr "Ящик"
+
+msgid "Bundle"
+msgstr "Пучок"
+
+msgid "Buyer"
+msgstr "Покупатель"
+
+msgid "Buyer:"
+msgstr "Покупатель:"
+
+msgid "By"
+msgstr "От"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Cash on Delivery"
+msgstr "Оплата при получении"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Centuries-old farming knowledge passed through generations"
+msgstr "Вековые знания о земледелии, передаваемые из поколения в поколение"
+
+msgid "Chat Assistant"
+msgstr "Чат-помощник"
+
+msgid "Checkout"
+msgstr "Оформление заказа"
+
+msgid "Choose Payment Method"
+msgstr "Выберите способ оплаты"
+
+msgid "Complete Your Payment"
+msgstr "Завершите оплату"
+
+msgid ""
+"Connecting Issyk-Kul's farmers directly with customers for the freshest "
+"agricultural products"
+msgstr ""
+"Соединяем фермеров Иссык-Куля напрямую с покупателями — самые свежие "
+"продукты"
+
+msgid "Connecting Issyk-Kul's local farmers directly with you"
+msgstr "Фермеры Иссык-Куля — напрямую к вам"
+
+msgid "Connecting farmers directly with consumers in the Issyk-Kul region."
+msgstr "Соединяем фермеров и покупателей Иссык-Кульской области напрямую."
+
+msgid "Contact Phone"
+msgstr "Контактный телефон"
+
+msgid "Create"
+msgstr "Создать"
+
+msgid ""
+"Cultivating land at high altitudes, creating unique and flavorful products"
+msgstr "Возделываем землю в горах и выращиваем уникальные вкусные продукты"
+
+msgid "Current Image:"
+msgstr "Текущее фото:"
+
+msgid "Customer Satisfaction"
+msgstr "Довольных покупателей"
+
+msgid "Customer, Bishkek"
+msgstr "Покупатель, Бишкек"
+
+msgid "Customers"
+msgstr "Покупатели"
+
+msgid "Dairy & organic produce"
+msgstr "Молочные и органические продукты"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delivery"
+msgstr "Доставка"
+
+msgid "Delivery Details"
+msgstr "Данные доставки"
+
+msgid "Delivery Notes (Optional)"
+msgstr "Комментарий к доставке (необязательно)"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Direct delivery"
+msgstr "Прямая доставка"
+
+msgid ""
+"Discover fresh, authentic products from the mountain farmers of Issyk-Kul"
+msgstr "Свежие натуральные продукты от фермеров Иссык-Куля"
+
+msgid "Discover the finest products from Issyk-Kul's farmers"
+msgstr "Лучшие продукты от фермеров Иссык-Куля"
+
+msgid "Discover unique agricultural products from the Issyk-Kul region"
+msgstr "Уникальная сельхозпродукция Иссык-Кульской области"
+
+msgid "Don't have an account?"
+msgstr "Нет аккаунта?"
+
+msgid ""
+"Don't miss fresh seasonal products from Issyk-Kul mountains available now!"
+msgstr "Не пропустите свежие сезонные продукты с Иссык-Куля!"
+
+msgid "Dozen"
+msgstr "Дюжина"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Email Address"
+msgstr "Email"
+
+msgid "Email already exists. Please use another email."
+msgstr "Такой email уже есть. Укажите другой."
+
+msgid "Email not verified"
+msgstr "Email не подтверждён"
+
+msgid "Email verified successfully! Your account is now fully activated."
+msgstr "Email подтверждён! Аккаунт полностью активирован."
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Enter the transaction ID from your mobile payment"
+msgstr "Введите номер транзакции из мобильного платежа"
+
+msgid "Enter your email address below to receive a new verification link."
+msgstr "Введите email, чтобы получить новую ссылку для подтверждения."
+
+msgid "Error creating account: {error}"
+msgstr "Ошибка при создании аккаунта: {error}"
+
+msgid "Error saving product: {error}"
+msgstr "Ошибка при сохранении товара: {error}"
+
+msgid "Estimated delivery: 1-2 days"
+msgstr "Доставка: 1–2 дня"
+
+msgid "Evening (17:00 - 20:00)"
+msgstr "Вечер (17:00 - 20:00)"
+
+msgid "Experience the Taste of Issyk-Kul"
+msgstr "Попробуйте вкус Иссык-Куля"
+
+msgid "Explore Issyk-Kul's Agricultural Districts"
+msgstr "Сельскохозяйственные районы Иссык-Куля"
+
+msgid "Explore the best of Issyk-Kul's agricultural offerings"
+msgstr "Лучшее из сельхозпродукции Иссык-Куля"
+
+msgid "Farm to Table in Issyk-Kul"
+msgstr "С фермы на стол — Иссык-Куль"
+
+msgid "Farmer:"
+msgstr "Фермер:"
+
+msgid "Farming Assistant Chat"
+msgstr "Чат с агропомощником"
+
+msgid "Featured Products from Issyk-Kul"
+msgstr "Избранные продукты Иссык-Куля"
+
+msgid "Free"
+msgstr "Бесплатно"
+
+msgid "Fresh From Issyk-Kul's Majestic Mountains"
+msgstr "Свежее с величественных гор Иссык-Куля"
+
+msgid "Fresh Products"
+msgstr "Свежих продуктов"
+
+msgid ""
+"Fresh produce from Issyk-Kul's local farmers delivered directly to your "
+"table"
+msgstr "Свежие продукты фермеров Иссык-Куля — прямо к вашему столу"
+
+msgid "Fresh produce from every corner of our beautiful region"
+msgstr "Свежие продукты со всех уголков нашего прекрасного края"
+
+msgid "From Issyk-Kul's Mountains"
+msgstr "С гор Иссык-Куля"
+
+msgid "Glacier water"
+msgstr "Ледниковая вода"
+
+msgid "Gram (g)"
+msgstr "Грамм (г)"
+
+msgid "Hear from our farmers and customers"
+msgstr "Отзывы фермеров и покупателей"
+
+msgid ""
+"Hello! I'm your AgroConnect farming assistant. How can I help you today? Ask"
+" me about crops, farming techniques, or product recommendations."
+msgstr ""
+"Здравствуйте! Я агропомощник AgroConnect. Чем могу помочь? Спрашивайте о "
+"культурах, методах выращивания или товарах."
+
+msgid "Herbs"
+msgstr "Травы"
+
+msgid "High altitude, high quality"
+msgstr "Высоко в горах — высокое качество"
+
+msgid "High-altitude farming in clean mountain ecosystems"
+msgstr "Земледелие в чистой горной природе"
+
+msgid "Honey"
+msgstr "Мёд"
+
+msgid "How to improve soil quality"
+msgstr "Как улучшить почву"
+
+msgid "I agree to pay the total amount upon delivery"
+msgstr "Я согласен(на) оплатить всю сумму при получении"
+
+msgid ""
+"I love the fresh apples and apricots from Issyk-Kul orchards. They are the "
+"best I've ever tasted!"
+msgstr ""
+"Обожаю свежие яблоки и абрикосы из садов Иссык-Куля. Лучше я не пробовала!"
+
+msgid "In Stock"
+msgstr "В наличии"
+
+msgid "Issyk-Kul Districts"
+msgstr "Районов Иссык-Куля"
+
+msgid "Issyk-Kul Region"
+msgstr "Иссык-Кульская область"
+
+msgid ""
+"Issyk-Kul Region lies in the north-east of Kyrgyzstan around Lake Issyk-Kul,"
+" one of the largest mountain lakes in the world. Its mild lakeside climate "
+"and fertile valleys make it famous for apples, apricots, sea buckthorn, "
+"potatoes and grain."
+msgstr "Иссык-Кульская область"
+
+msgid "Issyk-Kul Today:"
+msgstr "Иссык-Куль сегодня:"
+
+msgid ""
+"Issyk-Kul farmers have been cultivating the land for generations, producing "
+"high-quality agricultural products in harmony with nature."
+msgstr ""
+"Фермеры Иссык-Куля поколениями возделывают землю и выращивают качественную "
+"продукцию в гармонии с природой."
+
+msgid "Join as Farmer"
+msgstr "Стать фермером на сайте"
+
+msgid "Karakol"
+msgstr "Каракол"
+
+msgid "Karakol, Kyrgyzstan"
+msgstr "Каракол, Кыргызстан"
+
+msgid "Kilogram (kg)"
+msgstr "Килограмм (кг)"
+
+msgid "Kyrgyz"
+msgstr "Кыргызский"
+
+msgid "Landmark (Optional)"
+msgstr "Ориентир (необязательно)"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Language used for WhatsApp/email notifications"
+msgstr "Язык уведомлений в WhatsApp/email"
+
+msgid "Learn about Issyk-Kul"
+msgstr "Узнать об Иссык-Куле"
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Local Farmer"
+msgstr "Местный фермер"
+
+msgid "Locally grown in Issyk-Kul"
+msgstr "Выращено на Иссык-Куле"
+
+msgid "Login to AgroConnect"
+msgstr "Вход в AgroConnect"
+
+msgid "Login to save chat history"
+msgstr "Войдите, чтобы сохранять историю чата"
+
+msgid "Meat"
+msgstr "Мясо"
+
+msgid "Meet Issyk-Kul's Farmers"
+msgstr "Познакомьтесь с фермерами Иссык-Куля"
+
+msgid "Mobile Money"
+msgstr "Мобильные деньги"
+
+msgid "Mobile Money (Elsom)"
+msgstr "Мобильные деньги (Элсом)"
+
+msgid "Mobile Payment"
+msgstr "Мобильный платёж"
+
+msgid "Mon-Fri: 9:00 - 18:00"
+msgstr "Пн–Пт: 9:00 - 18:00"
+
+msgid "More from Issyk-Kul Farmers"
+msgstr "Ещё от фермеров Иссык-Куля"
+
+msgid "Morning (9:00 - 12:00)"
+msgstr "Утро (9:00 - 12:00)"
+
+msgid "Mountain Farming"
+msgstr "Горное земледелие"
+
+msgid "Mountain Water"
+msgstr "Горная вода"
+
+msgid "My Products"
+msgstr "Мои товары"
+
+msgid "Near school, mosque, etc."
+msgstr "Рядом со школой, мечетью и т.п."
+
+msgid "No QR code available"
+msgstr "QR-код не загружен"
+
+msgid "No account found with this email address."
+msgstr "Аккаунт с таким email не найден."
+
+msgid "No products available at the moment"
+msgstr "Сейчас товаров нет"
+
+msgid "No products yet"
+msgstr "Товаров пока нет"
+
+msgid "Not sure what to ask? Try these topics:"
+msgstr "Не знаете, что спросить? Попробуйте эти темы:"
+
+msgid "Number"
+msgstr "Номер"
+
+msgid "Online"
+msgstr "Онлайн"
+
+msgid "Order Confirmation"
+msgstr "Подтверждение заказа"
+
+msgid "Order Confirmed!"
+msgstr "Заказ подтверждён!"
+
+msgid "Ordered Items"
+msgstr "Заказанные товары"
+
+msgid "Organic pest control methods"
+msgstr "Органическая защита от вредителей"
+
+msgid "Out of Stock"
+msgstr "Нет в наличии"
+
+msgid "Partly Cloudy"
+msgstr "Переменная облачность"
+
+msgid "Pay Directly to Farmers"
+msgstr "Оплатить фермерам напрямую"
+
+msgid ""
+"Pay with cash when your order is delivered. Our courier will collect the "
+"payment."
+msgstr "Оплатите наличными при получении заказа. Курьер примет оплату."
+
+msgid "Payment"
+msgstr "Оплата"
+
+msgid "Payment Methods"
+msgstr "Способы оплаты"
+
+msgid "Payment Options"
+msgstr "Варианты оплаты"
+
+msgid "Payment QR Code"
+msgstr "QR-код для оплаты"
+
+msgid "Payment:"
+msgstr "Оплата:"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Piece"
+msgstr "Штука"
+
+msgid "Place Order with COD"
+msgstr "Оформить с оплатой при получении"
+
+msgid "Placed on"
+msgstr "Оформлен"
+
+msgid "Please"
+msgstr "Пожалуйста,"
+
+msgid "Please fill in all required fields."
+msgstr "Заполните все обязательные поля."
+
+msgid ""
+"Please verify your email address. Check your inbox or request a new "
+"verification email."
+msgstr "Подтвердите email. Проверьте почту или запросите новое письмо."
+
+msgid "Popular Topics"
+msgstr "Популярные темы"
+
+msgid "Preferred Delivery Time"
+msgstr "Удобное время доставки"
+
+msgid "Preserve Issyk-Kul Traditions"
+msgstr "Сохраняйте традиции Иссык-Куля"
+
+msgid "Previous Conversations"
+msgstr "Предыдущие диалоги"
+
+msgid "Price"
+msgstr "Цена"
+
+msgid "Pristine Environment"
+msgstr "Чистая природа"
+
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
+msgid "Proceed to Payment"
+msgstr "Перейти к оплате"
+
+msgid "Product"
+msgstr "Товар"
+
+msgid "Product Image"
+msgstr "Фото товара"
+
+msgid "Product Information"
+msgstr "Информация о товаре"
+
+msgid "Product Name"
+msgstr "Название товара"
+
+msgid "Product Origin"
+msgstr "Происхождение товара"
+
+msgid "Product is available for sale"
+msgstr "Товар доступен для продажи"
+
+msgid "Product {status} successfully!"
+msgstr "Товар успешно {status}!"
+
+msgid "Products Listed"
+msgstr "Товаров выставлено"
+
+msgid "Pure Resources"
+msgstr "Чистые ресурсы"
+
+msgid "Pure mountain water"
+msgstr "Чистая горная вода"
+
+msgid "Quantity"
+msgstr "Количество"
+
+msgid "Reference"
+msgstr "Назначение платежа"
+
+msgid "Resend Verification Email"
+msgstr "Отправить письмо ещё раз"
+
+msgid "Resend verification email"
+msgstr "Отправить письмо для подтверждения ещё раз"
+
+msgid "Review your items before checkout"
+msgstr "Проверьте товары перед оформлением"
+
+msgid "Rich Traditions"
+msgstr "Богатые традиции"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Scan to pay"
+msgstr "Сканируйте для оплаты"
+
+msgid "Search Results for"
+msgstr "Результаты поиска:"
+
+msgid "Search for fresh products from Issyk-Kul..."
+msgstr "Поиск свежих продуктов с Иссык-Куля..."
+
+msgid "Seasonal Products in Issyk-Kul"
+msgstr "Сезонные продукты Иссык-Куля"
+
+msgid "See Seasonal Items"
+msgstr "Сезонные товары"
+
+msgid "See all"
+msgstr "Смотреть все"
+
+msgid "Select Delivery Area"
+msgstr "Выберите зону доставки"
+
+msgid "Select a category"
+msgstr "Выберите категорию"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Send Verification Link"
+msgstr "Отправить ссылку"
+
+msgid "Send order updates to this phone number on WhatsApp"
+msgstr "Присылать уведомления о заказах на этот номер в WhatsApp"
+
+msgid "Share your traditional farming practices with a wider audience."
+msgstr "Делитесь традиционными методами хозяйства с широкой аудиторией."
+
+msgid "Shop Issyk-Kul Products"
+msgstr "Купить продукты Иссык-Куля"
+
+msgid "Shop Now"
+msgstr "Купить"
+
+msgid "Sign up"
+msgstr "Зарегистрироваться"
+
+msgid "Since 2026"
+msgstr "С 2026 года"
+
+msgid "Sold by"
+msgstr "Продавец:"
+
+msgid "Start by adding your first product to showcase to buyers in Issyk-Kul."
+msgstr "Добавьте первый товар, чтобы покупатели Иссык-Куля его увидели."
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Stock"
+msgstr "Остаток"
+
+msgid "Street Address"
+msgstr "Улица и дом"
+
+msgid "Subtotal"
+msgstr "Промежуточный итог"
+
+msgid "Suburbs (within 15km)"
+msgstr "Пригород (до 15 км)"
+
+msgid "Support local farmers"
+msgstr "Поддержите местных фермеров"
+
+msgid "Terms of Service"
+msgstr "Условия использования"
+
+msgid "Test Accounts:"
+msgstr "Тестовые аккаунты:"
+
+msgid "Thank you for your order"
+msgstr "Спасибо за заказ"
+
+msgid ""
+"Thanks to AgroConnect, I'm able to share my traditional farming methods and "
+"earn a fair price for my vegetables."
+msgstr ""
+"Благодаря AgroConnect я делюсь традиционными методами и получаю честную цену"
+" за свои овощи."
+
+msgid "Total"
+msgstr "Итого"
+
+msgid "Total Orders"
+msgstr "Всего заказов"
+
+msgid "Total Revenue"
+msgstr "Общий доход"
+
+msgid "Traditional Methods"
+msgstr "Традиционные методы"
+
+msgid "Transaction ID"
+msgstr "Номер транзакции"
+
+msgid "Transfer payment via Elsom or O!Dengi"
+msgstr "Оплата через Элсом или O!Деньги"
+
+msgid "Type your message here..."
+msgstr "Введите сообщение..."
+
+msgid "Unavailable"
+msgstr "Нет в продаже"
+
+msgid "Unique Products"
+msgstr "Уникальные продукты"
+
+msgid "Unit"
+msgstr "Единица"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Upload a clear image of your product. Max size: 5MB."
+msgstr "Загрузите чёткое фото товара. Максимум 5 МБ."
+
+msgid "Urban farming & markets"
+msgstr "Городское хозяйство и рынки"
+
+msgid "Username already exists. Please choose another one."
+msgstr "Такой логин уже есть. Выберите другой."
+
+msgid "Using pure mountain water and natural fertilizers for the best results"
+msgstr "Чистая горная вода и натуральные удобрения для лучшего урожая"
+
+msgid ""
+"Using time-tested agricultural practices passed down through generations"
+msgstr "Проверенные временем методы, передаваемые из поколения в поколение"
+
+msgid "Vegetable Farmer, Karakol"
+msgstr "Овощевод, Каракол"
+
+msgid "Verification email has been resent. Please check your inbox."
+msgstr "Письмо отправлено повторно. Проверьте почту."
+
+msgid "Verification link has expired. Please request a new one."
+msgstr "Срок ссылки истёк. Запросите новую."
+
+msgid "Verified Farmer"
+msgstr "Проверенный фермер"
+
+msgid "Verify Payment"
+msgstr "Подтвердить оплату"
+
+msgid "View"
+msgstr "Открыть"
+
+msgid "View All Orders"
+msgstr "Все заказы"
+
+msgid "Villages (15-30km)"
+msgstr "Сёла (15–30 км)"
+
+msgid "Villages within 30km: 100 сом"
+msgstr "Сёла в пределах 30 км: 100 сом"
+
+msgid "Voices from Issyk-Kul"
+msgstr "Голоса Иссык-Куля"
+
+msgid "Weather forecast for planting"
+msgstr "Прогноз погоды для посадки"
+
+msgid "Welcome back"
+msgstr "С возвращением"
+
+msgid "You have successfully logged in!"
+msgstr "Вы вошли в аккаунт!"
+
+msgid "You need to be a farmer to access this page."
+msgstr "Эта страница доступна только фермерам."
+
+msgid "Your Shopping Cart"
+msgstr "Ваша корзина"
+
+msgid "Your email is already verified."
+msgstr "Ваш email уже подтверждён."
+
+msgid "created"
+msgstr "создан"
+
+msgid "login"
+msgstr "войдите"
+
+msgid "sunny days"
+msgstr "солнечных дней"
+
+msgid "to purchase this product."
+msgstr "чтобы купить этот товар."
+
+msgid "updated"
+msgstr "обновлён"
+
+msgid "Order ID"
+msgstr "№ заказа"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "more item(s)"
+msgstr "ещё товар(ов)"
+
+msgid "View Details"
+msgstr "Подробнее"
+
+msgid "You haven't placed any orders yet"
+msgstr "У вас пока нет заказов"
+
+msgid "Browse our products and place your first order!"
+msgstr "Посмотрите товары и сделайте первый заказ!"
+
+msgid "My Profile"
+msgstr "Мой профиль"
+
+msgid "Account Information"
+msgstr "Данные аккаунта"
+
+msgid "Member since:"
+msgstr "На сайте с:"
+
+msgid "Edit Profile"
+msgstr "Редактировать профиль"
+
+msgid "Farm Location"
+msgstr "Местоположение фермы"
+
+msgid "Profile Image"
+msgstr "Фото профиля"
+
+msgid "Leave empty to keep current image"
+msgstr "Оставьте пустым, чтобы не менять фото"
+
+msgid "Payment Information"
+msgstr "Платёжные данные"
+
+msgid "Bank Name"
+msgstr "Банк"
+
+msgid "Select a bank"
+msgstr "Выберите банк"
+
+msgid "Account Number"
+msgstr "Номер счёта"
+
+msgid "Upload a QR code from your banking app that buyers can scan to pay you"
+msgstr ""
+"Загрузите QR-код из банковского приложения, чтобы покупатели могли оплатить"
+
+msgid "Current QR Code:"
+msgstr "Текущий QR-код:"
+
+msgid "Save All Changes"
+msgstr "Сохранить изменения"
+
+msgid "Delete Product"
+msgstr "Удалить товар"
+
+msgid "Are you sure you want to delete the product"
+msgstr "Вы уверены, что хотите удалить товар"
+
+msgid "This action cannot be undone."
+msgstr "Это действие нельзя отменить."
+
+msgid "Added"
+msgstr "Добавлен"
+
+msgid "Photos: Wikimedia Commons (CC BY / CC BY-SA), AgroConnect team"
+msgstr "Фото: Wikimedia Commons (CC BY / CC BY-SA), команда AgroConnect"
+
+msgid "Photos: Wikimedia Commons (CC BY / CC BY-SA)"
+msgstr "Фото: Wikimedia Commons (CC BY / CC BY-SA)"

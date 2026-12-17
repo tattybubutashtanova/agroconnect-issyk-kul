@@ -1,0 +1,465 @@
+<!-- frontend/templates/frontend/payment.html -->
+{% extends 'frontend/base.html' %}
+{% load frontend_extras %}
+{% load i18n %}
+
+{% block title %}{% trans "Complete Your Payment" %} - AgroConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-container {
+        padding: 30px 0;
+    }
+    
+    .payment-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .payment-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .order-summary-card {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border: 1px solid #e9ecef;
+    }
+    
+    .payment-method-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .payment-method-card:hover {
+        border-color: #28a745;
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.1);
+    }
+    
+    .payment-method-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .payment-method-icon {
+        width: 48px;
+        height: 48px;
+        background: #f0f9ff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #28a745;
+    }
+    
+    .payment-method-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0;
+    }
+    
+    .farmer-payment-info {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .qr-code-wrapper {
+        max-width: 200px;
+        margin: 15px auto;
+        text-align: center;
+    }
+    
+    .qr-code-wrapper img {
+        width: 150px;
+        height: 150px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 8px;
+        background: white;
+    }
+    
+    .payment-details {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+    
+    .detail-label {
+        color: #6c757d;
+    }
+    
+    .detail-value {
+        font-weight: 500;
+        color: #333;
+    }
+    
+    .copy-btn {
+        background: #e9ecef;
+        border: none;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    
+    .copy-btn:hover {
+        background: #dee2e6;
+    }
+    
+    .bank-account-info {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .payment-form {
+        margin-top: 20px;
+    }
+    
+    .form-check-input:checked {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+    
+    .btn-complete-payment {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-complete-payment:hover {
+        background: #218838;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+    }
+    
+    .payment-tabs {
+        margin-bottom: 30px;
+    }
+    
+    .nav-tabs .nav-link {
+        color: #6c757d;
+        font-weight: 500;
+        padding: 12px 20px;
+        border: 1px solid transparent;
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .nav-tabs .nav-link.active {
+        color: #28a745;
+        background: white;
+        border-color: #dee2e6 #dee2e6 white;
+    }
+    
+    .payment-amount {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #28a745;
+    }
+    
+    .order-info {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #e9ecef;
+    }
+    
+    @media (max-width: 768px) {
+        .qr-code-wrapper img {
+            width: 120px;
+            height: 120px;
+        }
+        
+        .payment-method-card {
+            padding: 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="payment-container">
+    <div class="container">
+        <div class="payment-header">
+            <h1 class="payment-title">{% trans "Complete Your Payment" %}</h1>
+            <p class="text-muted">{% trans "Order" %} #{{ order.id }}</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <h4 class="mb-4">{% trans "Choose Payment Method" %}</h4>
+                    
+                    <!-- Direct Payment to Farmers -->
+                    {% if farmers %}
+                    <div class="payment-method-card">
+                        <div class="payment-method-header">
+                            <div class="payment-method-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h5 class="payment-method-title">{% trans "Pay Directly to Farmers" %}</h5>
+                        </div>
+                        
+                        {% for farmer in farmers %}
+                        <div class="farmer-payment-info">
+                            <h6 class="mb-3">{{ farmer.name }}</h6>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="payment-details">
+                                        <div class="detail-row">
+                                            <span class="detail-label">{% trans "Amount" %}:</span>
+                                            <span class="detail-value">{{ farmer.amount|floatformat:2 }} сом</span>
+                                        </div>
+                                        
+                                        {% if farmer.bank_name %}
+                                        <div class="detail-row">
+                                            <span class="detail-label">{% trans "Bank" %}:</span>
+                                            <span class="detail-value">{{ farmer.bank_name }}</span>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        {% if farmer.bank_account %}
+                                        <div class="detail-row">
+                                            <span class="detail-label">{% trans "Account" %}:</span>
+                                            <div class="bank-account-info">
+                                                <span class="detail-value">{{ farmer.bank_account }}</span>
+                                                <button class="copy-btn" data-clipboard-text="{{ farmer.bank_account }}">
+                                                    <i class="bi bi-clipboard"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    {% if farmer.qr_code %}
+                                    <div class="qr-code-wrapper">
+                                        <img src="{{ farmer.qr_code }}" alt="{% trans "Payment QR Code" %}">
+                                        <small class="text-muted d-block mt-2">{% trans "Scan to pay" %}</small>
+                                    </div>
+                                    {% else %}
+                                    <div class="text-center text-muted">
+                                        <i class="bi bi-qr-code" style="font-size: 3rem;"></i>
+                                        <p class="small">{% trans "No QR code available" %}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <form action="{% url 'frontend:verify_payment' order.id %}" method="post" class="payment-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="payment_method" value="cash">
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="cod-agreement" name="cod_agreement" required>
+                                <label class="form-check-label" for="cod-agreement">
+                                    {% trans "I agree to pay the total amount upon delivery" %}
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-complete-payment">
+                                {% trans "Place Order with COD" %}
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Cash on Delivery -->
+                    <div class="payment-method-card">
+                        <div class="payment-method-header">
+                            <div class="payment-method-icon">
+                                <i class="bi bi-cash"></i>
+                            </div>
+                            <h5 class="payment-method-title">{% trans "Cash on Delivery" %}</h5>
+                        </div>
+                        
+                        <p class="text-muted mb-3">
+                            {% trans "Pay with cash when your order is delivered. Our courier will collect the payment." %}
+                        </p>
+                        
+                        <form action="{% url 'frontend:verify_payment' order.id %}" method="post" class="payment-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="payment_method" value="cash">
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="cod-agreement" name="cod_agreement" required>
+                                <label class="form-check-label" for="cod-agreement">
+                                    {% trans "I agree to pay the total amount upon delivery" %}
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-complete-payment">
+                                {% trans "Place Order with COD" %}
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Mobile Payment -->
+                    <div class="payment-method-card">
+                        <div class="payment-method-header">
+                            <div class="payment-method-icon">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <h5 class="payment-method-title">{% trans "Mobile Payment" %}</h5>
+                        </div>
+                        
+                        <p class="text-muted mb-3">
+                            {% trans "Transfer payment via Elsom or O!Dengi" %}
+                        </p>
+                        
+                        <div class="payment-details">
+                            <div class="detail-row">
+                                <span class="detail-label">{% trans "Number" %}:</span>
+                                <div class="bank-account-info">
+                                    <span class="detail-value">+996 770 123 456</span>
+                                    <button class="copy-btn" data-clipboard-text="+996770123456">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">{% trans "Amount" %}:</span>
+                                <span class="detail-value">{{ order.total_amount|floatformat:2 }} сом</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">{% trans "Reference" %}:</span>
+                                <div class="bank-account-info">
+                                    <span class="detail-value">ORDER-{{ order.id }}</span>
+                                    <button class="copy-btn" data-clipboard-text="ORDER-{{ order.id }}">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form action="{% url 'frontend:verify_payment' order.id %}" method="post" class="payment-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="payment_method" value="mobile">
+                            <div class="mb-3">
+                                <label for="transaction_id" class="form-label">{% trans "Transaction ID" %}</label>
+                                <input type="text" name="transaction_id" id="transaction_id" class="form-control" required>
+                                <div class="form-text">{% trans "Enter the transaction ID from your mobile payment" %}</div>
+                            </div>
+                            <button type="submit" class="btn btn-complete-payment">
+                                {% trans "Verify Payment" %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <!-- Order Summary -->
+                <div class="order-info">
+                    <h5 class="mb-4">{% trans "Order Summary" %}</h5>
+                    
+                    <div class="payment-details">
+                        <div class="detail-row">
+                            <span class="detail-label">{% trans "Items" %} ({{ order.items.count }}):</span>
+                            <span class="detail-value">{{ order.total_amount|floatformat:2 }} сом</span>
+                        </div>
+                        
+                        {% if order.delivery_fee %}
+                        <div class="detail-row">
+                            <span class="detail-label">{% trans "Delivery" %}:</span>
+                            <span class="detail-value">
+                                {% if order.delivery_fee > 0 %}
+                                    {{ order.delivery_fee|floatformat:2 }} сом
+                                {% else %}
+                                    {% trans "Free" %}
+                                {% endif %}
+                            </span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="detail-row mt-3 pt-3" style="border-top: 2px solid #dee2e6;">
+                            <span class="detail-label"><strong>{% trans "Total" %}:</strong></span>
+                            <span class="payment-amount">
+                                {% if order.delivery_fee %}
+                                    {% with total=order.total_amount|add:order.delivery_fee %}
+                                        {{ total|floatformat:2 }} сом
+                                    {% endwith %}
+                                {% else %}
+                                    {{ order.total_amount|floatformat:2 }} сом
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6 class="mb-3">{% trans "Order Items" %}</h6>
+                    {% for item in order.items.all %}
+                    <div class="detail-row">
+                        <span class="detail-label">{{ item.quantity }}× {{ item.product_name }}</span>
+                        <span class="detail-value">{{ item.product_price|mul:item.quantity|floatformat:2 }} сом</span>
+                    </div>
+                    {% endfor %}
+                    
+                    <hr>
+                    
+                    <h6 class="mb-3">{% trans "Delivery Details" %}</h6>
+                    <p class="small text-muted mb-1">{{ order.delivery_address }}</p>
+                    <p class="small text-muted">{% trans "Phone" %}: {{ order.contact_phone }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Copy to clipboard functionality
+        const copyButtons = document.querySelectorAll('.copy-btn');
+        
+        copyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const textToCopy = this.dataset.clipboardText;
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => {
+                        // Change button icon temporarily to show success
+                        const originalIcon = this.innerHTML;
+                        this.innerHTML = '<i class="bi bi-check"></i>';
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalIcon;
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+            });
+        });
+    });
+</script>
+{% endblock %}

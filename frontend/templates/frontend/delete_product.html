@@ -1,0 +1,33 @@
+<!-- frontend/templates/frontend/delete_product.html -->
+{% extends 'frontend/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete Product" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">{% trans "Delete Product" %}</h5>
+            </div>
+            <div class="card-body">
+                <p>{% trans "Are you sure you want to delete the product" %} <strong>{{ product.name }}</strong>?</p>
+                <p class="text-danger">{% trans "This action cannot be undone." %}</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'frontend:farmer_dashboard' %}" class="btn btn-outline-secondary">
+                            {% trans "Cancel" %}
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            {% trans "Delete" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

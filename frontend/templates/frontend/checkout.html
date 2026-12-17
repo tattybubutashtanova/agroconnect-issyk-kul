@@ -1,0 +1,177 @@
+{% extends 'frontend/base.html' %}
+{% load frontend_extras %}
+{% load i18n %}
+
+{% block title %}{% trans "Checkout" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="checkout-container">
+  <div class="container">
+    <div class="checkout-header">
+      <h1 class="checkout-title">{% trans "Checkout" %}</h1>
+      <div class="checkout-steps">
+        <div class="checkout-step completed">
+          <span class="step-number">1</span>
+          <span class="step-name">{% trans "Cart" %}</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="checkout-step active">
+          <span class="step-number">2</span>
+          <span class="step-name">{% trans "Delivery" %}</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="checkout-step">
+          <span class="step-number">3</span>
+          <span class="step-name">{% trans "Payment" %}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="checkout-form-container">
+          <div class="checkout-section-header">
+            <h3>{% trans "Delivery Information" %}</h3>
+          </div>
+          
+          <form method="post" id="checkout-form" data-cart-id="{{ cart.id }}">
+            {% csrf_token %}
+            
+            <div class="form-naryn-location mb-4">
+              <label class="form-label">{% trans "Select Delivery Area" %}</label>
+              <div class="naryn-location-options">
+                <div class="form-check location-option">
+                  <input class="form-check-input" type="radio" name="delivery_area" id="area-city" value="city" checked>
+                  <label class="form-check-label" for="area-city">
+                    <span class="location-name">{% trans "Karakol" %}</span>
+                    <span class="location-fee">{% trans "Free" %}</span>
+                  </label>
+                </div>
+                
+                <div class="form-check location-option">
+                  <input class="form-check-input" type="radio" name="delivery_area" id="area-suburbs" value="suburbs">
+                  <label class="form-check-label" for="area-suburbs">
+                    <span class="location-name">{% trans "Suburbs (within 15km)" %}</span>
+                    <span class="location-fee">50 сом</span>
+                  </label>
+                </div>
+                
+                <div class="form-check location-option">
+                  <input class="form-check-input" type="radio" name="delivery_area" id="area-villages" value="villages">
+                  <label class="form-check-label" for="area-villages">
+                    <span class="location-name">{% trans "Villages (15-30km)" %}</span>
+                    <span class="location-fee">100 сом</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="delivery_address" class="form-label required-field">{% trans "Street Address" %}</label>
+                <input type="text" name="delivery_address" id="delivery_address" class="form-control" value="{{ user.address }}" required>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="delivery_landmark" class="form-label">{% trans "Landmark (Optional)" %}</label>
+                <input type="text" name="delivery_landmark" id="delivery_landmark" class="form-control" placeholder="{% trans "Near school, mosque, etc." %}">
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="contact_phone" class="form-label required-field">{% trans "Contact Phone" %}</label>
+                <div class="input-group">
+                  <span class="input-group-text">+996</span>
+                  <input type="tel" name="contact_phone" id="contact_phone" class="form-control" value="{{ user.phone_number|slice:'4:' }}" placeholder="XXX XXX XXX" required>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="delivery_time" class="form-label">{% trans "Preferred Delivery Time" %}</label>
+                <select name="delivery_time" id="delivery_time" class="form-select">
+                  <option value="any">{% trans "Any time" %}</option>
+                  <option value="morning">{% trans "Morning (9:00 - 12:00)" %}</option>
+                  <option value="afternoon">{% trans "Afternoon (12:00 - 17:00)" %}</option>
+                  <option value="evening">{% trans "Evening (17:00 - 20:00)" %}</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label for="delivery_notes" class="form-label">{% trans "Delivery Notes (Optional)" %}</label>
+              <textarea name="delivery_notes" id="delivery_notes" rows="3" class="form-control" placeholder="{% trans "Any special instructions for delivery" %}"></textarea>
+            </div>
+            
+            <div class="checkout-buttons mt-4">
+              <a href="{% url 'frontend:cart' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> {% trans "Back to Cart" %}
+              </a>
+              
+              <button type="submit" class="btn btn-success btn-lg">
+                {% trans "Proceed to Payment" %} <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <div class="col-lg-4">
+        <div class="order-summary">
+          <div class="summary-header">
+            <h4>{% trans "Order Summary" %}</h4>
+          </div>
+          
+          <div class="order-items">
+            {% for item in cart.items.all %}
+            <div class="order-item">
+              <div class="order-item-info">
+                <span class="order-item-quantity">{{ item.quantity }}×</span>
+                <span class="order-item-name">{{ item.product_name }}</span>
+              </div>
+              <span class="order-item-price">{{ item.product_price|mul:item.quantity|floatformat:2 }} сом</span>
+            </div>
+            {% endfor %}
+          </div>
+          
+          <div class="order-subtotal">
+            <span>{% trans "Subtotal" %}:</span>
+            <span>{{ cart.total_amount|floatformat:2 }} сом</span>
+          </div>
+          
+          <div class="order-delivery-fee">
+            <span>{% trans "Delivery" %}:</span>
+            <span id="delivery-fee">{% trans "Free" %}</span>
+          </div>
+          
+          <div class="order-total">
+            <span>{% trans "Total" %}:</span>
+            <span id="order-total">{{ cart.total_amount|floatformat:2 }} сом</span>
+          </div>
+        </div>
+        
+        <div class="naryn-payment-info">
+          <div class="payment-info-header">
+            <i class="bi bi-credit-card"></i>
+            <h5>{% trans "Payment Methods" %}</h5>
+          </div>
+          <div class="payment-methods">
+            <div class="payment-method">
+              <i class="bi bi-cash"></i>
+              <span>{% trans "Cash on Delivery" %}</span>
+            </div>
+            <div class="payment-method">
+              <i class="bi bi-phone"></i>
+              <span>{% trans "Mobile Money (Elsom)" %}</span>
+            </div>
+            <div class="payment-method">
+              <i class="bi bi-bank"></i>
+              <span>{% trans "Bank Transfer" %}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
