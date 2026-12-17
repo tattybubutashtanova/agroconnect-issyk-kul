@@ -1768,3 +1768,12 @@ msgstr ""
 msgid "unsold fruit is dried, made into compote or kept at home."
 msgstr ""
 "сатылбай калган жемиштерди кургатышат, компот жасашат же үйдө калтырышат."
+
+msgid "Cholpon-Ata"
+msgstr "Чолпон-Ата"
+
+msgid "Ak-Suu"
+msgstr "Ак-Суу"
+
+msgid "Issyk-Kul, Kyrgyzstan"
+msgstr "Ысык-Көл, Кыргызстан"
