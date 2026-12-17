@@ -1777,3 +1777,13 @@ msgstr "Ак-Суу"
 
 msgid "Issyk-Kul, Kyrgyzstan"
 msgstr "Ысык-Көл, Кыргызстан"
+
+msgid "Farmers we met"
+msgstr "Жолуккан фермерлер"
+
+msgid ""
+"After the visit we showed the platform to 15 more farmers, so in total 25 "
+"farmers have seen AgroConnect and shared their feedback."
+msgstr ""
+"Сапардан кийин платформаны дагы 15 фермерге көрсөттүк — жалпысынан 25 фермер"
+" AgroConnect менен таанышып, пикирин айтты."
