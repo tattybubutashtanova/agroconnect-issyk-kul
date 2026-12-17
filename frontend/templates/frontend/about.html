@@ -1,0 +1,58 @@
+{% extends 'frontend/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "About the project" %} - AgroConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <p class="text-uppercase fw-bold small text-success mb-2">{% trans "UCA · UTD Youth Initiative 2026" %}</p>
+        <h1 class="mb-3">{% trans "About AgroConnect Issyk-Kul" %}</h1>
+        <p class="lead">{% trans "AgroConnect is a farm-to-table marketplace that helps farmers in Issyk-Kul sell their harvest directly to buyers, so less of it is lost and farmers earn a fairer price." %}</p>
+
+        <div class="card my-4">
+            <div class="card-body p-4">
+                <h3 class="h4">{% trans "The problem" %}</h3>
+                <p>{% trans "In October 2026 our team visited 10 farming households in Cholpon-Ata, Chyrpykty, Kosh-Kol and Choktal. Some of them harvest several tonnes of apples or pears a year, but:" %}</p>
+                <ul>
+                    <li>{% trans "they depend on wholesale trucks that find them through village WhatsApp groups, and fewer trucks came this season;" %}</li>
+                    <li>{% trans "middlemen pay low prices (for example about 65 som per kg for pears), and transporting the harvest to Bishkek is expensive;" %}</li>
+                    <li>{% trans "unsold fruit is dried, made into compote or kept at home." %}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card my-4" id="how-it-works">
+            <div class="card-body p-4">
+                <h3 class="h4">{% trans "How it works" %}</h3>
+                <ol class="mb-3">
+                    <li>{% trans "A farmer signs up with a phone number and lists products with price, quantity, village and, for large volumes, a wholesale price." %}</li>
+                    <li>{% trans "A buyer finds products by region, category or quantity and places an order." %}</li>
+                    <li>{% trans "The farmer gets a notification (on the site, by email or WhatsApp) and contacts the buyer directly." %}</li>
+                    <li>{% trans "Delivery and payment are agreed between the farmer and the buyer: cash on delivery, bank or mobile transfer." %}</li>
+                </ol>
+                <p class="text-muted mb-0">{% trans "The delivery fee shown at checkout is an estimate: free in town, 50 som for suburbs within 15 km, 100 som for villages within 30 km. The final terms are confirmed by the farmer." %}</p>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-body p-4">
+                <h3 class="h4">{% trans "Team" %}</h3>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-4"><strong>Azima Tostonova</strong><br><span class="text-muted small">{% trans "Backend Lead & Microservices Architect" %}</span></div>
+                    <div class="col-md-4"><strong>Tattybubu Tashtanova</strong><br><span class="text-muted small">{% trans "Frontend Developer & UI/UX Lead" %}</span></div>
+                    <div class="col-md-4"><strong>Aizirek Iskenderova</strong><br><span class="text-muted small">{% trans "QA Lead, Documentation & Security" %}</span></div>
+                </div>
+                <hr>
+                <p class="mb-0"><strong>{% trans "Faculty mentor:" %}</strong> Dr. Muhammad Fayaz, {% trans "Associate Professor in Computer Science, University of Central Asia" %}</p>
+                <p class="text-muted small mt-2 mb-0">{% trans "The project is supported by the University Town Development (UTD) Youth Initiative of the University of Central Asia." %}</p>
+            </div>
+        </div>
+
+        <div class="text-center my-4">
+            <a href="{% url 'frontend:register' %}?user_type=FARMER" class="btn btn-success btn-lg me-2">{% trans "Join as Farmer" %}</a>
+            <a href="{% url 'frontend:products' %}" class="btn btn-outline-success btn-lg">{% trans "Browse Products" %}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

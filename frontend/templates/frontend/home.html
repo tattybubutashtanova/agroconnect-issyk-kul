@@ -54,11 +54,11 @@
             <div class="stats-container animate__animated animate__fadeInUp animate__delay-2s">
                 <div class="row">
                     <div class="col-md-3 stat-item">
-                        <span class="stat-number">{{ total_farmers|default:"150+" }}</span>
+                        <span class="stat-number">{{ total_farmers }}</span>
                         <span class="stat-label">{% trans "Active Farmers" %}</span>
                     </div>
                     <div class="col-md-3 stat-item">
-                        <span class="stat-number">{{ total_products|default:"500+" }}</span>
+                        <span class="stat-number">{{ total_products }}</span>
                         <span class="stat-label">{% trans "Fresh Products" %}</span>
                     </div>
                     <div class="col-md-3 stat-item">
@@ -66,8 +66,8 @@
                         <span class="stat-label">{% trans "Issyk-Kul Districts" %}</span>
                     </div>
                     <div class="col-md-3 stat-item">
-                        <span class="stat-number">98%</span>
-                        <span class="stat-label">{% trans "Customer Satisfaction" %}</span>
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">{% trans "Farmers interviewed" %}</span>
                     </div>
                 </div>
             </div>
@@ -382,59 +382,35 @@
 <!-- Issyk-Kul Testimonials -->
 <section class="testimonials-section py-5">
     <div class="container">
-        <div class="section-header text-center">
-            <h2>{% trans "Voices from Issyk-Kul" %}</h2>
-            <p>{% trans "Hear from our farmers and customers" %}</p>
+        <div class="section-header text-center mb-4">
+            <h2>{% trans "What farmers told us" %}</h2>
+            <p class="lead">{% trans "Findings from our field visit to 10 farming households in Cholpon-Ata, Chyrpykty, Kosh-Kol and Choktal (October 2026)" %}</p>
         </div>
-        
-        <div class="row">
-            <div class="col-md-4 mb-4 stagger-item">
-                <div class="testimonial-card">
-                    <div class="testimonial-icon">
-                        <i class="bi bi-quote"></i>
-                    </div>
-                    <p class="testimonial-text">{% trans "AgroConnect has changed my life as a farmer. Now I can sell directly to customers in Bishkek without leaving my village in Chyrpykty." %}</p>
-                    <div class="testimonial-author">
-                        <div class="author-image">A</div>
-                        <div class="author-details">
-                            <h5>Askar</h5>
-                            <p>{% trans "Apple Farmer, Chyrpykty" %}</p>
-                        </div>
-                    </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card h-100 p-4">
+                    <div class="fact-icon mb-3 d-inline-grid" style="width:48px;height:48px;place-items:center;font-size:1.4rem"><i class="bi bi-truck"></i></div>
+                    <h5>{% trans "Fewer buyers this season" %}</h5>
+                    <p class="text-muted mb-0">{% trans "Farmers wait for wholesale trucks found through village WhatsApp groups, and fewer trucks came from Kazakhstan and Russia this year." %}</p>
                 </div>
             </div>
-            
-            <div class="col-md-4 mb-4 stagger-item">
-                <div class="testimonial-card">
-                    <div class="testimonial-icon">
-                        <i class="bi bi-quote"></i>
-                    </div>
-                    <p class="testimonial-text">{% trans "I love the fresh apples and apricots from Issyk-Kul orchards. They are the best I've ever tasted!" %}</p>
-                    <div class="testimonial-author">
-                        <div class="author-image">G</div>
-                        <div class="author-details">
-                            <h5>Gulnara</h5>
-                            <p>{% trans "Customer, Bishkek" %}</p>
-                        </div>
-                    </div>
+            <div class="col-md-4">
+                <div class="testimonial-card h-100 p-4">
+                    <div class="fact-icon mb-3 d-inline-grid" style="width:48px;height:48px;place-items:center;font-size:1.4rem"><i class="bi bi-cash-coin"></i></div>
+                    <h5>{% trans "Low prices from middlemen" %}</h5>
+                    <p class="text-muted mb-0">{% trans "Pears sell to trucks for about 65 som per kg, while Bishkek markets pay more, but transport to the city eats the difference." %}</p>
                 </div>
             </div>
-            
-            <div class="col-md-4 mb-4 stagger-item">
-                <div class="testimonial-card">
-                    <div class="testimonial-icon">
-                        <i class="bi bi-quote"></i>
-                    </div>
-                    <p class="testimonial-text">{% trans "Thanks to AgroConnect, I'm able to share my traditional farming methods and earn a fair price for my vegetables." %}</p>
-                    <div class="testimonial-author">
-                        <div class="author-image">M</div>
-                        <div class="author-details">
-                            <h5>Marat</h5>
-                            <p>{% trans "Vegetable Farmer, Karakol" %}</p>
-                        </div>
-                    </div>
+            <div class="col-md-4">
+                <div class="testimonial-card h-100 p-4">
+                    <div class="fact-icon mb-3 d-inline-grid" style="width:48px;height:48px;place-items:center;font-size:1.4rem"><i class="bi bi-whatsapp"></i></div>
+                    <h5>{% trans "WhatsApp, not email" %}</h5>
+                    <p class="text-muted mb-0">{% trans "Many farmers don't use email, so AgroConnect lets them sign up with a phone number and sends order updates to WhatsApp." %}</p>
                 </div>
             </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'frontend:about' %}" class="btn btn-outline-success">{% trans "About the project" %}</a>
         </div>
     </div>
 </section>

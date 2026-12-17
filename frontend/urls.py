@@ -9,6 +9,8 @@ urlpatterns = [
     # Main pages
     path('', views.home_view, name='home'),
     path('products/', views.products_view, name='products'),
+    path('about/', views.about_view, name='about'),
+    path('privacy/', views.privacy_view, name='privacy'),
     path('products/<int:product_id>/', views.product_detail_view, name='product_detail'),
     
     # Authentication

@@ -934,3 +934,11 @@ def order_cancel_view(request, order_id):
     events.order_cancelled(order, request.user)
     messages.success(request, _('Order #{id} was cancelled.').format(id=order.id))
     return redirect('frontend:order_detail', order_id=order.id)
+
+
+def about_view(request):
+    return render(request, 'frontend/about.html')
+
+
+def privacy_view(request):
+    return render(request, 'frontend/privacy.html')

@@ -204,31 +204,24 @@
                         <small>Issyk-Kul</small>
                     </div>
                     <p class="mt-3">{% trans "Connecting farmers directly with consumers in the Issyk-Kul region." %}</p>
-                    <div class="social-icons">
-                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="social-icon"><i class="bi bi-whatsapp"></i></a>
-                        <a href="#" class="social-icon"><i class="bi bi-telegram"></i></a>
-                    </div>
+                    
                 </div>
                 <div class="col-md-4 mb-4 mb-md-0">
                     <h5 class="footer-heading">{% trans "Quick Links" %}</h5>
                     <ul class="footer-links">
                         <li><a href="{% url 'frontend:home' %}">{% trans "Home" %}</a></li>
                         <li><a href="{% url 'frontend:products' %}">{% trans "Products" %}</a></li>
-                        <li><a href="#">{% trans "About Us" %}</a></li>
-                        <li><a href="#">{% trans "Contact" %}</a></li>
-                        <li><a href="#">{% trans "Delivery Information" %}</a></li>
+                        <li><a href="{% url 'frontend:about' %}">{% trans "About Us" %}</a></li>
+                        <li><a href="{% url 'frontend:about' %}#how-it-works">{% trans "Delivery Information" %}</a></li>
                         <li><a href="{% url 'chatbot:chat' %}">{% trans "Chat Assistant" %}</a></li>
                     </ul>
                 </div>
                 <div class="col-md-4">
-                    <h5 class="footer-heading">{% trans "Contact Us" %}</h5>
+                    <h5 class="footer-heading">{% trans "Project" %}</h5>
                     <ul class="footer-contact">
-                        <li><i class="bi bi-geo-alt-fill"></i> {% trans "Karakol, Kyrgyzstan" %}</li>
-                        <li><i class="bi bi-envelope-fill"></i> info@agroconnect.com</li>
-                        <li><i class="bi bi-telephone-fill"></i> +996 770 123 456</li>
-                        <li><i class="bi bi-clock-fill"></i> {% trans "Mon-Fri: 9:00 - 18:00" %}</li>
+                        <li><i class="bi bi-geo-alt-fill"></i> {% trans "Issyk-Kul Region, Kyrgyzstan" %}</li>
+                        <li><i class="bi bi-mortarboard-fill"></i> {% trans "University of Central Asia · UTD Youth Initiative 2026" %}</li>
+                        <li><i class="bi bi-chat-dots-fill"></i> <a href="{% url 'chatbot:chat' %}">{% trans "Ask the farming assistant" %}</a></li>
                     </ul>
                 </div>
             </div>
@@ -236,8 +229,8 @@
             <div class="footer-bottom">
                 <p>&copy; 2026 AgroConnect Issyk-Kul. {% trans "All rights reserved." %}</p>
                 <div class="footer-bottom-links">
-                    <a href="#">{% trans "Privacy Policy" %}</a>
-                    <a href="#">{% trans "Terms of Service" %}</a>
+                    <a href="{% url 'frontend:privacy' %}">{% trans "Privacy Policy" %}</a>
+                    <a href="{% url 'frontend:privacy' %}#terms">{% trans "Terms of Service" %}</a>
                 </div>
             </div>
         </div>
