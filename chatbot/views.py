@@ -102,13 +102,18 @@ def chat_api(request):
     mock = False
     try:
         answer = chat_completion(messages)
+        reason = ''
     except AIServiceError as exc:
         logger.warning('AI assistant unavailable: %s', exc)
         answer = mock_ai_response(message, language)
         mock = True
+        reason = str(exc)
 
     ChatMessage.objects.create(session=session, role='assistant', content=answer)
-    return JsonResponse({'response': answer, 'session_id': session_id, 'mock': mock})
+    payload = {'response': answer, 'session_id': session_id, 'mock': mock}
+    if mock and (settings.DEBUG or request.user.is_staff):
+        payload['mock_reason'] = reason[:300]  # helps diagnose the AI connection; hidden from normal visitors
+    return JsonResponse(payload)
 
 
 @login_required
