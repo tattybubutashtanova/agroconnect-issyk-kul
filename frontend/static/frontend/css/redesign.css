@@ -226,3 +226,5 @@ body, body.preload { padding-top: 0 !important; }
 .hero-title { font-size: clamp(2rem, 4.2vw, 3.4rem) !important; }
 /* decorative floating clouds from the old theme looked like white blobs over the photos */
 .floating-cloud { display: none !important; }
+/* no sideways scrolling on phones (clip keeps the sticky navbar working) */
+html, body { overflow-x: clip; }
